@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: Pasva Global Commodities",
+  "extensions": {
+    "colorMeta": {
+      "forest": { "role": "primary", "displayName": "Wordmark Forest", "canonical": "#243020", "tonalRamp": ["#111a0f", "#1a2317", "#243020", "#3a4a34", "#56674e", "#7d8c74", "#b3bdaa", "#e6eadf"] },
+      "forest-deep": { "role": "primary", "displayName": "Night Forest", "canonical": "#1a2317", "tonalRamp": ["#0b100a", "#121a10", "#1a2317", "#2a3826", "#45553f", "#6c7a63", "#a4ae9b", "#dfe4d9"] },
+      "on-forest": { "role": "neutral", "displayName": "Lichen", "canonical": "#c9d1bf", "tonalRamp": ["#2e3429", "#474f40", "#626b59", "#7f8875", "#9da593", "#b9c1ad", "#c9d1bf", "#eef1ea"] },
+      "moss": { "role": "neutral", "displayName": "Moss", "canonical": "#5e6b52", "tonalRamp": ["#1f251a", "#2f3828", "#434e3a", "#5e6b52", "#7b876f", "#9ca690", "#c3cab8", "#eaede4"] },
+      "saffron": { "role": "primary", "displayName": "Leaf Saffron", "canonical": "#ec8c3c", "tonalRamp": ["#4a2508", "#7a3e12", "#a35517", "#d8772a", "#ec8c3c", "#f29d55", "#f7c79c", "#fcebda"] },
+      "saffron-hover": { "role": "primary", "displayName": "Warm Saffron", "canonical": "#f29d55", "tonalRamp": ["#4f2a0c", "#7f4418", "#b8682a", "#dd8240", "#f29d55", "#f5b27a", "#f9d3b1", "#fdf0e4"] },
+      "saffron-deep": { "role": "secondary", "displayName": "Burnt Saffron", "canonical": "#a35517", "tonalRamp": ["#341a06", "#5a2e0d", "#83440f", "#a35517", "#d0793a", "#e39a63", "#f1c6a2", "#fbece0"] },
+      "saffron-wash": { "role": "secondary", "displayName": "Saffron Wash", "canonical": "#fcebda", "tonalRamp": ["#5a3a1c", "#8a5e36", "#b98c62", "#dbb48f", "#efd0b1", "#f7dfc6", "#fcebda", "#fef7f0"] },
+      "mist": { "role": "neutral", "displayName": "Mist", "canonical": "#f4f5f0", "tonalRamp": ["#2b2d26", "#4a4d43", "#6e7265", "#979b8d", "#c0c3b6", "#e3e6dc", "#f4f5f0", "#fbfbf9"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#e3e6dc", "tonalRamp": ["#292c24", "#464a3f", "#676c5d", "#8d9281", "#b4b9a7", "#d0d4c6", "#e3e6dc", "#f6f7f3"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["#262626", "#474747", "#6b6b6b", "#919191", "#b8b8b8", "#dedede", "#f5f5f5", "#ffffff"] },
+      "error-ink": { "role": "error", "displayName": "Error Ink", "canonical": "#8f2a1f", "tonalRamp": ["#2e0c08", "#561a13", "#8f2a1f", "#c0392b", "#d9685c", "#ea9b92", "#f5cdc8", "#fbeceb"] },
+      "error-stroke": { "role": "error", "displayName": "Error Stroke", "canonical": "#c0392b", "tonalRamp": ["#2e0c08", "#561a13", "#8f2a1f", "#c0392b", "#d9685c", "#ea9b92", "#f5cdc8", "#fbeceb"] },
+      "error-wash": { "role": "error", "displayName": "Error Wash", "canonical": "#fbeceb", "tonalRamp": ["#2e0c08", "#561a13", "#8f2a1f", "#c0392b", "#d9685c", "#ea9b92", "#f5cdc8", "#fbeceb"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline and inner-page titles; lead product-line name." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings on Home and About; closing band." },
+      "headline-small": { "displayName": "Headline Small", "purpose": "Secondary section headings on About." },
+      "title-large": { "displayName": "Title Large", "purpose": "Quote-card, empty-state and form-card headings." },
+      "title": { "displayName": "Title", "purpose": "Product names, step titles, FAQ questions, contact values, product strip." },
+      "body-large": { "displayName": "Body Large", "purpose": "Intros and lead sentences, 44 to 58ch." },
+      "body": { "displayName": "Body", "purpose": "Running text and form fields at 16px." },
+      "nav": { "displayName": "Nav", "purpose": "Menu links, filter chips, header phone." },
+      "label": { "displayName": "Label", "purpose": "Form labels, counts, product-line label, footer headings. Sentence case." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 1px 2px rgb(36 48 32 / 0.06), 0 12px 32px -12px rgb(36 48 32 / 0.18)", "purpose": "Product cards on hover; Contact form card at rest." },
+      { "name": "float", "value": "0 2px 6px rgb(36 48 32 / 0.08), 0 18px 40px -16px rgb(36 48 32 / 0.28)", "purpose": "Menu bar after scroll; mobile menu panel." },
+      { "name": "focus-glow", "value": "0 0 0 3px rgb(236 140 60 / 0.35)", "purpose": "Form field focus, with a forest border." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default easing for entrances, reveals and state changes." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "Menu highlight slide (280ms) and process-line fill (1200ms)." },
+      { "name": "press", "value": "transform scale(0.97) over 160ms ease-out", "purpose": "Press feedback on every button-like control." },
+      { "name": "line-rise", "value": "800ms ease-out, 80ms steps", "purpose": "Headline lines rise from a mask on load." },
+      { "name": "settle", "value": "700ms ease-out, translateY(16px) scale(0.98) to rest", "purpose": "Quote card, intros and confirmation panel enter." },
+      { "name": "unfurl", "value": "900ms ease-out, rotate(-38deg) scale(0.55) with clip reveal", "purpose": "The leaf mark unfurls once on load." },
+      { "name": "reveal", "value": "600ms ease-out, translateY(20px), 45 to 90ms stagger", "purpose": "Scroll-triggered list entrances." },
+      { "name": "marquee", "value": "45s linear infinite", "purpose": "Product strip; pausable, static under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Saffron pill for the primary quote action.",
+      "html": "<button class=\"ds-btn-primary\">Request a quote</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: none; border-radius: 9999px; background: var(--color-saffron, #ec8c3c); color: var(--color-forest, #243020); font-family: var(--font-sans, 'Hanken Grotesk', sans-serif); font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease; } .ds-btn-primary:hover { background: var(--color-saffron-hover, #f29d55); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-saffron-deep, #a35517); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Forest Button",
+      "kind": "button",
+      "refersTo": "button-forest",
+      "description": "Forest pill for actions on saffron grounds and in the menu bar.",
+      "html": "<button class=\"ds-btn-forest\">Request a quote</button>",
+      "css": ".ds-btn-forest { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: none; border-radius: 9999px; background: var(--color-forest, #243020); color: #ffffff; font-family: var(--font-sans, 'Hanken Grotesk', sans-serif); font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease; } .ds-btn-forest:hover { background: var(--color-forest-deep, #1a2317); } .ds-btn-forest:focus-visible { outline: 2px solid var(--color-saffron-deep, #a35517); outline-offset: 3px; } .ds-btn-forest:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "2px forest outline pill for WhatsApp and directions; fills forest on hover.",
+      "html": "<button class=\"ds-btn-outline\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 11.5a8.5 8.5 0 0 1-12.6 7.45L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5Z\"/><path d=\"M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.75-2-1-.75.75a3.5 3.5 0 0 1-2-2l.75-.75-1-2Z\"/></svg>WhatsApp us</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 2px solid var(--color-forest, #243020); border-radius: 9999px; background: transparent; color: var(--color-forest, #243020); font-family: var(--font-sans, 'Hanken Grotesk', sans-serif); font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, color 200ms ease; } .ds-btn-outline:hover { background: var(--color-forest, #243020); color: #ffffff; } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-saffron-deep, #a35517); outline-offset: 3px; } .ds-btn-outline:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Labelled quote-form field with saffron focus glow.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-qty\">Quantity and delivery location</label><input id=\"ds-qty\" class=\"ds-field-input\" placeholder=\"For example: 10 tonnes toor dal, 50 kg bags\" /></div>",
+      "css": ".ds-field { font-family: var(--font-sans, 'Hanken Grotesk', sans-serif); max-width: 360px; } .ds-field-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--color-forest, #243020); } .ds-field-input { width: 100%; padding: 12px 16px; border: 1px solid var(--color-line, #e3e6dc); border-radius: 12px; background: #ffffff; color: var(--color-forest, #243020); font: inherit; font-size: 16px; transition: border-color 200ms, box-shadow 200ms; } .ds-field-input::placeholder { color: rgb(94 107 82 / 0.7); } .ds-field-input:hover { border-color: rgb(36 48 32 / 0.3); } .ds-field-input:focus { outline: none; border-color: var(--color-forest, #243020); box-shadow: 0 0 0 3px rgb(236 140 60 / 0.35); }"
+    },
+    {
+      "name": "Menu Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Floating white pill menu with the saffron highlight on the active link.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">PASVA</span><ul class=\"ds-nav-links\"><li><a class=\"ds-nav-link ds-nav-link-active\" href=\"#\">Home</a></li><li><a class=\"ds-nav-link\" href=\"#\">Products</a></li><li><a class=\"ds-nav-link\" href=\"#\">About us</a></li><li><a class=\"ds-nav-link\" href=\"#\">Contact us</a></li></ul><a class=\"ds-nav-cta\" href=\"#\">Request a quote</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 8px 0 20px; border: 1px solid var(--color-line, #e3e6dc); border-radius: 9999px; background: rgb(255 255 255 / 0.9); box-shadow: 0 2px 6px rgb(36 48 32 / 0.08), 0 18px 40px -16px rgb(36 48 32 / 0.28); font-family: var(--font-sans, 'Hanken Grotesk', sans-serif); } .ds-nav-logo { font-family: Georgia, serif; font-size: 22px; color: var(--color-forest, #243020); letter-spacing: 0.02em; } .ds-nav-links { display: flex; list-style: none; margin: 0; padding: 0; } .ds-nav-link { display: block; padding: 10px 16px; border-radius: 9999px; font-size: 15px; font-weight: 500; color: rgb(36 48 32 / 0.8); text-decoration: none; transition: background-color 280ms cubic-bezier(0.77, 0, 0.175, 1), color 280ms; } .ds-nav-link:hover, .ds-nav-link-active { background: var(--color-saffron, #ec8c3c); color: var(--color-forest, #243020); } .ds-nav-link:focus-visible, .ds-nav-cta:focus-visible { outline: 2px solid var(--color-saffron-deep, #a35517); outline-offset: 3px; } .ds-nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 9999px; background: var(--color-forest, #243020); color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 200ms; } .ds-nav-cta:hover { background: var(--color-forest-deep, #1a2317); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Product-line filter pill with count; saffron when active.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-chip ds-chip-active\" href=\"#\">All products <span class=\"ds-chip-count\">12</span></a><a class=\"ds-chip\" href=\"#\">Pulses <span class=\"ds-chip-count\">4</span></a></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; font-family: var(--font-sans, 'Hanken Grotesk', sans-serif); } .ds-chip { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; padding: 0 16px; border-radius: 9999px; background: var(--color-mist, #f4f5f0); color: var(--color-forest, #243020); font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color 200ms, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-chip:hover { background: var(--color-line, #e3e6dc); } .ds-chip:active { transform: scale(0.97); } .ds-chip:focus-visible { outline: 2px solid var(--color-saffron-deep, #a35517); outline-offset: 3px; } .ds-chip-count { font-size: 14px; color: var(--color-moss, #5e6b52); font-variant-numeric: tabular-nums; } .ds-chip-active, .ds-chip-active:hover { background: var(--color-saffron, #ec8c3c); } .ds-chip-active .ds-chip-count { color: rgb(36 48 32 / 0.75); }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "card-product",
+      "description": "Bordered product card; lifts and turns its arrow chip saffron on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-img\"></div><div class=\"ds-card-body\"><p class=\"ds-card-line\">Pulses</p><h3 class=\"ds-card-title\">Toor dal</h3><p class=\"ds-card-desc\">Split pigeon peas, cleaned and graded.</p><div class=\"ds-card-foot\"><span class=\"ds-card-price\">Price on request</span><span class=\"ds-card-arrow\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></div></div></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 300px; overflow: hidden; border: 1px solid var(--color-line, #e3e6dc); border-radius: 16px; background: #ffffff; color: var(--color-forest, #243020); text-decoration: none; font-family: var(--font-sans, 'Hanken Grotesk', sans-serif); transition: border-color 300ms, box-shadow 300ms; } .ds-card:hover { border-color: rgb(36 48 32 / 0.25); box-shadow: 0 1px 2px rgb(36 48 32 / 0.06), 0 12px 32px -12px rgb(36 48 32 / 0.18); } .ds-card:focus-visible { outline: 2px solid var(--color-saffron-deep, #a35517); outline-offset: 3px; } .ds-card-img { aspect-ratio: 4 / 3; background: var(--color-mist, #f4f5f0); } .ds-card-body { padding: 20px; } .ds-card-line { margin: 0; font-size: 14px; font-weight: 600; color: var(--color-saffron-deep, #a35517); } .ds-card-title { margin: 4px 0 0; font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; } .ds-card-desc { margin: 8px 0 0; font-size: 15px; color: var(--color-moss, #5e6b52); } .ds-card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; } .ds-card-price { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-card-arrow { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9999px; background: var(--color-mist, #f4f5f0); transition: background-color 200ms; } .ds-card:hover .ds-card-arrow { background: var(--color-saffron, #ec8c3c); }"
+    },
+    {
+      "name": "Product Strip",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Saffron band of product names separated by leaf marks; scrolls slowly, pausable.",
+      "html": "<div class=\"ds-strip\"><div class=\"ds-strip-track\"><span>Toor dal</span><svg class=\"ds-strip-leaf\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 58C6 30 22 10 58 6c-2 30-20 50-52 52Z\" fill=\"currentColor\"/></svg><span>Turmeric</span><svg class=\"ds-strip-leaf\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 58C6 30 22 10 58 6c-2 30-20 50-52 52Z\" fill=\"currentColor\"/></svg><span>Premium makhana</span><svg class=\"ds-strip-leaf\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M6 58C6 30 22 10 58 6c-2 30-20 50-52 52Z\" fill=\"currentColor\"/></svg><span>Basmati rice</span></div></div>",
+      "css": ".ds-strip { overflow: hidden; padding: 16px 0; background: var(--color-saffron, #ec8c3c); color: var(--color-forest, #243020); font-family: var(--font-display, 'Bricolage Grotesque', sans-serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; } .ds-strip-track { display: flex; align-items: center; gap: 24px; width: max-content; white-space: nowrap; animation: ds-strip 20s linear infinite; } .ds-strip:hover .ds-strip-track { animation-play-state: paused; } .ds-strip-leaf { width: 16px; height: 16px; color: rgb(36 48 32 / 0.45); } @keyframes ds-strip { to { transform: translateX(-30%); } } @media (prefers-reduced-motion: reduce) { .ds-strip-track { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Forest Ledger",
+    "overview": "Pasva's world is the category standard for an Indian agro-trading house, executed at full craft. Two colours from the logo do all the talking: the wordmark's forest green holds the ground at the top and bottom of every page (hero, inner-page header, footer), and the saffron of the leaf on the \"S\" marks every place a buyer can act. Between them, white paper and a faint green-tinted mist carry the content. The product range itself, as live data from the admin, is the only proof the site offers; nothing is dressed up to look like evidence it does not have.\n\nDensity is generous but not airy: a 72rem container on a 12-column grid, sections of 96 to 128px, big Bricolage Grotesque headlines set tight, and Hanken Grotesk for everything a buyer reads. Shapes are soft and consistent (16px cards, full pills for every control). Depth is mostly flat, with borders doing the separating and soft forest-tinted shadows reserved for things that float. Motion is one authored load sequence plus small, well-eased responses; it never loops for attention except the product-name strip, which can be paused.\n\nThe single ornament is the leaf from the logo's \"S\", drawn as a filled mark. There are no stock farm photos, no stat rows, no badges, no emojis.",
+    "keyCharacteristics": [
+      "Forest grounds the frame, saffron marks the action; paper and mist carry content.",
+      "Bricolage Grotesque display set tight and large; Hanken Grotesk text at 16px with relaxed leading.",
+      "Pill controls, 16px cards, 12px fields, one 28px closing band.",
+      "Flat surfaces with hairline borders; soft forest-tinted shadow only on floating or lifted elements.",
+      "One line-icon family (24px grid, 1.75 stroke, round joins) plus the leaf mark.",
+      "One easing curve, cubic-bezier(0.16, 1, 0.3, 1), and a 0.97 press scale on everything that acts like a button."
+    ],
+    "rules": [
+      { "name": "The Saffron Means Act Rule", "body": "Saffron fills mark where a buyer can do something (request, filter, open, send). Saffron is not used for decorative panels except the product strip, the closing band and one product-line tile, all of which are themselves links or carry actions.", "section": "colors" },
+      { "name": "The Forest Ink Rule", "body": "On saffron, saffron-wash, mist or paper, text is forest. White text appears only on forest.", "section": "colors" },
+      { "name": "The Deep for Small Rule", "body": "Bright saffron never sets small text on white; use Burnt Saffron. Burnt Saffron on white measures about 5.4:1, so keep it to bold text at 18.66px and above, links that also carry an icon or underline, and non-text marks (focus rings, icons). For small body-size text that must pass AA, use forest.", "section": "colors" },
+      { "name": "The Tight Display Rule", "body": "Bricolage at headline size and above is always semibold with negative tracking (-0.025em to -0.035em) and line-height at or below 1.06, balanced with `text-wrap: balance`.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Phone numbers, counts, prices and step numbers use tabular figures.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Labels and headings are sentence case. No uppercase tracked labels anywhere.", "section": "typography" },
+      { "name": "The Earned Shadow Rule", "body": "A shadow means the element floats (menu) or is being pointed at (card hover). At rest, content cards carry a hairline border and no shadow; the quote form card is the one resting exception, because it is the page's action surface.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep forest on the frame (hero or page header, footer) and saffron on the actions, on every page.",
+      "**Do** put text in forest on any saffron, saffron-wash, mist or paper ground, and white only on forest.",
+      "**Do** use the one ease-out curve, cubic-bezier(0.16, 1, 0.3, 1), for entrances and state changes, and 0.97 press scale on buttons.",
+      "**Do** limit authored motion to the load sequence (headline lines rise from a mask at 80ms steps, leaf unfurls, quote card settles) and staggered list reveals at 45 to 90ms steps; give every animation a reduced-motion path.",
+      "**Do** draw icons from the single line family (24px grid, 1.75 stroke, round caps and joins) and use the leaf mark as the only ornament.",
+      "**Do** show prices as \"Price on request\" unless the admin entered one, and keep the quote form, phone and WhatsApp reachable from every page.",
+      "**Do** keep touch targets at 44px or more and visible focus outlines (Burnt Saffron on light, saffron on forest, 2px, 3px offset)."
+    ],
+    "donts": [
+      "**Don't** use stock farm photography, stat rows, badge strips, testimonials or certificates; the site has no such proof and must not imply it.",
+      "**Don't** use emojis or glyph characters as icons.",
+      "**Don't** add uppercase tracked eyebrow labels above headings.",
+      "**Don't** set white text on saffron, or bright saffron text on white.",
+      "**Don't** add shadows to resting content cards, or hard offset shadows anywhere.",
+      "**Don't** add bowl or produce illustrations to the home page.",
+      "**Don't** introduce a third accent colour on public pages; forest and saffron carry the brand."
+    ]
+  }
+}

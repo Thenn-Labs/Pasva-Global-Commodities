@@ -35,7 +35,7 @@ export function InquiriesManager({
   }
 
   async function deleteSubmission(id: number) {
-    if (!confirm("Delete this form record?")) return;
+    if (!confirm("Delete this inquiry?")) return;
     const res = await fetch(`/api/inquiries/${id}`, { method: "DELETE" });
     if (res.ok) {
       setSubmissions((prev) => prev.filter((s) => s.id !== id));
@@ -44,14 +44,14 @@ export function InquiriesManager({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg border border-line bg-white p-4">
         <div className="flex flex-wrap gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">Status</label>
+            <label className="mb-1 block text-xs font-medium text-moss">Status</label>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+              className="rounded-lg border border-line bg-white px-3 py-1.5 text-sm"
             >
               <option value="all">All Statuses</option>
               <option value="new">New</option>
@@ -60,21 +60,21 @@ export function InquiriesManager({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">From</label>
+            <label className="mb-1 block text-xs font-medium text-moss">From</label>
             <input
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="rounded-lg border border-line px-3 py-1.5 text-sm"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-600">To</label>
+            <label className="mb-1 block text-xs font-medium text-moss">To</label>
             <input
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="rounded-lg border border-line px-3 py-1.5 text-sm"
             />
           </div>
         </div>
@@ -82,9 +82,9 @@ export function InquiriesManager({
         <ExportExcelButton status={statusFilter} from={fromDate} to={toDate} />
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-lg border border-line bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+          <thead className="bg-husk text-xs font-medium text-moss">
             <tr>
               <th className="px-4 py-3">Contact</th>
               <th className="px-4 py-3">Company / Product</th>
@@ -94,32 +94,32 @@ export function InquiriesManager({
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-line">
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
-                  No matching form records.
+                <td colSpan={6} className="px-4 py-8 text-center text-moss">
+                  No inquiries match these filters.
                 </td>
               </tr>
             ) : (
               filtered.map((item) => (
                 <tr key={item.id} className="align-top">
                   <td className="px-4 py-3">
-                    <div className="font-medium text-slate-900">{item.full_name}</div>
-                    <div className="text-xs text-slate-600">{item.email}</div>
+                    <div className="font-medium text-forest">{item.full_name}</div>
+                    <div className="text-xs text-moss">{item.email}</div>
                     {item.phone && (
-                      <div className="text-xs text-slate-500">{item.phone}</div>
+                      <div className="text-xs text-moss">{item.phone}</div>
                     )}
                   </td>
                   <td className="px-4 py-3">
-                    <div className="text-slate-900">{item.company_name || "—"}</div>
-                    <div className="text-xs text-emerald-700">
+                    <div className="text-forest">{item.company_name || "—"}</div>
+                    <div className="text-xs text-saffron-deep">
                       {item.products?.name ?? "General Inquiry"}
                     </div>
                   </td>
-                  <td className="max-w-xs px-4 py-3 text-slate-600">
+                  <td className="max-w-xs px-4 py-3 text-moss">
                     {item.subject && (
-                      <div className="font-medium text-slate-800">{item.subject}</div>
+                      <div className="font-medium text-forest">{item.subject}</div>
                     )}
                     <p className="line-clamp-3 text-xs">{item.message}</p>
                   </td>
@@ -129,14 +129,14 @@ export function InquiriesManager({
                       onChange={(e) =>
                         updateStatus(item.id, e.target.value as SubmissionStatus)
                       }
-                      className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs capitalize"
+                      className="rounded-lg border border-line bg-white px-2 py-1 text-xs capitalize"
                     >
                       <option value="new">new</option>
                       <option value="contacted">contacted</option>
                       <option value="closed">closed</option>
                     </select>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">
+                  <td className="whitespace-nowrap px-4 py-3 text-xs text-moss">
                     {new Date(item.created_at).toLocaleString()}
                   </td>
                   <td className="px-4 py-3 text-right">

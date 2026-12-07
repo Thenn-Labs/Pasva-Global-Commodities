@@ -19,9 +19,9 @@ export function ExportExcelButton({
   return (
     <a
       href={href}
-      className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+      className="inline-flex items-center gap-2 rounded-md bg-forest px-4 py-2.5 text-sm font-medium text-white hover:bg-forest-deep"
     >
-      Export Excel (.xlsx)
+      Export to Excel
     </a>
   );
 }

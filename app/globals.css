@@ -1,6 +1,284 @@
 @import "tailwindcss";
 
+/* Pasva palette. Forest is the wordmark green, saffron is the leaf on the "S". */
+@theme {
+  --color-forest: #243020;
+  --color-forest-deep: #1a2317;
+  --color-forest-soft: #2f3e2a;
+  --color-on-forest: #c9d1bf;
+  --color-moss: #5e6b52;
+  --color-saffron: #ec8c3c;
+  --color-saffron-hover: #f29d55;
+  --color-saffron-deep: #a35517;
+  --color-saffron-wash: #fcebda;
+  --color-mist: #f4f5f0;
+  --color-husk: #f4f5f0;
+  --color-line: #e3e6dc;
+  --color-gold: #d7a24e;
+
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-text), ui-sans-serif, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --shadow-card: 0 1px 2px rgb(36 48 32 / 0.06), 0 12px 32px -12px rgb(36 48 32 / 0.18);
+  --shadow-float: 0 2px 6px rgb(36 48 32 / 0.08), 0 18px 40px -16px rgb(36 48 32 / 0.28);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 6rem;
+}
+
 body {
   background-color: #ffffff;
-  color: #0f172a;
+  color: var(--color-forest);
+  caret-color: var(--color-saffron-deep);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a,
+button,
+summary,
+label,
+select {
+  touch-action: manipulation;
+}
+
+/* Browser surfaces carry the palette too. */
+::selection {
+  background-color: var(--color-saffron);
+  color: var(--color-forest);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-saffron-deep);
+  outline-offset: 3px;
+}
+
+.on-forest :focus-visible {
+  outline-color: var(--color-saffron);
+}
+
+html {
+  scrollbar-color: #b9c1ad transparent;
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--color-saffron-deep);
+}
+
+/* Press feedback for anything that acts like a button. */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* ---------- The load sequence (the one authored moment) ---------- */
+
+@keyframes line-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.line-mask > span {
+  display: block;
+  animation: line-rise 800ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settle {
+  animation: settle 700ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes unfurl {
+  from {
+    opacity: 0;
+    transform: rotate(-38deg) scale(0.55);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.unfurl {
+  transform-origin: 0% 100%;
+  animation: unfurl 900ms var(--ease-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* ---------- Scroll-triggered list entrances (Reveal component) ---------- */
+
+.reveal-item {
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+[data-reveal="hidden"] .reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Process line fills when the steps come into view. */
+.process-fill {
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 1200ms var(--ease-in-out) 200ms;
+}
+[data-reveal="hidden"] .process-fill {
+  transform: scaleX(0);
+}
+[data-reveal="shown"] .process-fill {
+  transform: scaleX(1);
+}
+
+/* ---------- Product strip ---------- */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span,
+  .marquee-track {
+    animation: none;
+  }
+  .settle,
+  .unfurl {
+    animation-name: fade;
+    animation-duration: 300ms;
+  }
+  [data-reveal="hidden"] .reveal-item {
+    transform: none;
+  }
+  .process-fill {
+    transition: none;
+    transform: scaleX(1);
+  }
+  .press:active {
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero photo: revealed once on load, the circle opening out from the bowls. */
+.hero-photo {
+  animation: photo-reveal 1100ms var(--ease-out) 200ms both;
+}
+.hero-photo img {
+  animation: photo-settle 1600ms var(--ease-out) 200ms both;
+}
+@keyframes photo-reveal {
+  from { clip-path: circle(38% at 50% 56%); opacity: 0; }
+  to { clip-path: circle(50% at 50% 50%); opacity: 1; }
+}
+@keyframes photo-settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo { animation: fade 300ms ease both; }
+  .hero-photo img { animation: none; }
+}
+
+/* ---------- Hero headline: the leaf writes each line ----------
+   Pure CSS. The text wipes in left to right (clip-path) while the leaf, drawn as
+   the line's ::after background, travels with the wipe edge (transform only). */
+.write-line {
+  position: relative;
+  display: table; /* shrink to the line's own width, one line per row */
+  --write: 900ms;
+}
+.write-ink {
+  display: inline-block;
+  animation: write-ink var(--write) var(--ease-in-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+.write-line::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.46em 0 0; /* line width plus exactly one leaf, so the leaf rides the wipe edge */
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 58C6 30 22 10 58 6c-2 30-20 50-52 52Z' fill='%23ec8c3c'/%3E%3C/svg%3E") no-repeat right 58% / 0.46em 0.46em;
+  /* Movement shares the ink's exact curve; the fade runs separately so its
+     stops don't re-time the movement. */
+  animation:
+    write-leaf var(--write) var(--ease-in-out) both,
+    write-leaf-fade var(--write) linear both;
+  animation-delay: var(--delay, 0ms), var(--delay, 0ms);
+}
+@keyframes write-ink {
+  from { clip-path: inset(-20% 100% -25% 0); }
+  to { clip-path: inset(-20% 0 -25% 0); }
+}
+@keyframes write-leaf {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes write-leaf-fade {
+  0% { opacity: 0; }
+  10%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .write-ink { animation: none; }
+  .write-line::after { display: none; }
 }

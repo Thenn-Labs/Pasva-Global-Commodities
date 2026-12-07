@@ -1,9 +1,28 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display-face",
+});
+
+const text = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-text",
+});
+
 export const metadata: Metadata = {
-  title: "Pasva Global Commodities",
-  description: "Global agricultural & industrial commodities catalog and trade inquiries.",
+  title: {
+    default: "Pasva Global Commodities | Pulses, spices, makhana and grains from Rajkot",
+    template: "%s | Pasva Global Commodities",
+  },
+  description:
+    "Pasva Global Commodities supplies pulses, spices, makhana and grains from Rajkot, Gujarat. Request a quote by form, phone or WhatsApp.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#243020",
 };
 
 export default function RootLayout({
@@ -12,8 +31,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen antialiased">{children}</body>
+    <html lang="en-IN" className={`${display.variable} ${text.variable}`}>
+      <body className="flex min-h-screen flex-col font-sans text-[16px] leading-relaxed antialiased">
+        {children}
+      </body>
     </html>
   );
 }

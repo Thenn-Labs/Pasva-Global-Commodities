@@ -17,38 +17,59 @@ export async function GET() {
   return NextResponse.json(data);
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function text(value: unknown, max: number) {
+  const v = typeof value === "string" ? value.trim() : "";
+  return v.slice(0, max);
+}
+
 export async function POST(request: NextRequest) {
-  const supabase = await createClient();
-  const body = (await request.json()) as Record<string, unknown>;
-
-  const full_name = String(body.full_name ?? "").trim();
-  const email = String(body.email ?? "").trim();
-  const message = String(body.message ?? "").trim();
-
-  if (!full_name || !email || !message) {
-    return NextResponse.json(
-      { error: "Full name, email, and message are required." },
-      { status: 400 }
-    );
+  let body: Record<string, unknown>;
+  try {
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "The request could not be read. Reload the page and try again." }, { status: 400 });
   }
 
-  const productIdRaw =
-    body.product_id === "" || body.product_id === null || body.product_id === undefined
-      ? null
-      : Number(body.product_id);
+  // Honeypot: real visitors never fill this hidden field. Pretend success for bots.
+  if (text(body.website, 200)) {
+    return NextResponse.json({ submitted: true }, { status: 201 });
+  }
 
+  const full_name = text(body.full_name, 120);
+  const email = text(body.email, 160);
+  const message = text(body.message, 2000);
+
+  if (!full_name) {
+    return NextResponse.json({ error: "Enter your name." }, { status: 400 });
+  }
+  if (!EMAIL_PATTERN.test(email)) {
+    return NextResponse.json({ error: "Enter a valid email address, for example name@company.com." }, { status: 400 });
+  }
+  if (!message) {
+    return NextResponse.json({ error: "Tell us the quantity and delivery location." }, { status: 400 });
+  }
+
+  const productIdRaw = Number(body.product_id);
+  const product_id = Number.isInteger(productIdRaw) && productIdRaw > 0 ? productIdRaw : null;
+
+  const supabase = await createClient();
   const { error } = await supabase.from("form_submissions").insert({
     full_name,
     email,
-    phone: body.phone ? String(body.phone).trim() : null,
-    company_name: body.company_name ? String(body.company_name).trim() : null,
-    product_id: Number.isFinite(productIdRaw) ? productIdRaw : null,
-    subject: body.subject ? String(body.subject).trim() : null,
+    phone: text(body.phone, 30) || null,
+    company_name: text(body.company_name, 160) || null,
+    product_id,
+    subject: text(body.subject, 160) || null,
     message,
   });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+    return NextResponse.json(
+      { error: "The request could not be saved. Try again, or call us directly." },
+      { status: 500 }
+    );
   }
   return NextResponse.json({ submitted: true }, { status: 201 });
 }

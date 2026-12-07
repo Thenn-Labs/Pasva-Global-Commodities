@@ -14,9 +14,9 @@ export default async function AdminInquiriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Website Form Records</h1>
-        <p className="text-sm text-slate-600">
-          Review inquiries submitted from the website, update statuses, and export to Excel.
+        <h1 className="text-3xl font-medium tracking-[-0.02em] text-forest">Inquiries</h1>
+        <p className="text-sm text-moss">
+          Inquiries sent from the website. Update their status and export them to Excel.
         </p>
       </div>
       <InquiriesManager initialSubmissions={(data ?? []) as FormSubmission[]} />

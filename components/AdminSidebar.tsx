@@ -5,10 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 
 const NAV_ITEMS = [
-  { href: "/admin", label: "Dashboard" },
-  { href: "/admin/categories", label: "Categories" },
+  { href: "/admin", label: "Overview" },
+  { href: "/admin/inquiries", label: "Inquiries" },
   { href: "/admin/products", label: "Products" },
-  { href: "/admin/inquiries", label: "Form Records" },
+  { href: "/admin/categories", label: "Product lines" },
 ];
 
 export function AdminSidebar({ userEmail }: { userEmail: string }) {
@@ -23,24 +23,23 @@ export function AdminSidebar({ userEmail }: { userEmail: string }) {
   }
 
   return (
-    <aside className="flex w-full flex-col justify-between border-b border-slate-200 bg-slate-900 text-white md:min-h-screen md:w-64 md:border-b-0 md:border-r">
+    <aside className="flex w-full flex-col justify-between bg-forest text-white md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0">
       <div className="p-5">
-        <Link href="/admin" className="block text-base font-bold tracking-tight">
-          Pasva Admin
+        <Link href="/admin" className="block text-lg font-medium tracking-[-0.01em]">
+          Pasva admin
         </Link>
-        <p className="mt-1 truncate text-xs text-slate-400">{userEmail}</p>
+        <p className="mt-1 truncate text-xs text-white/60">{userEmail}</p>
 
-        <nav className="mt-6 flex flex-wrap gap-1 md:flex-col">
+        <nav className="mt-8 flex flex-wrap gap-1 md:flex-col">
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
-                  active
-                    ? "bg-emerald-700 text-white"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                aria-current={active ? "page" : undefined}
+                className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                  active ? "bg-white/12 text-white" : "text-white/70 hover:bg-white/6 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -50,19 +49,12 @@ export function AdminSidebar({ userEmail }: { userEmail: string }) {
         </nav>
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-slate-800 p-4 md:flex-col md:items-stretch">
-        <Link
-          href="/"
-          className="rounded-lg border border-slate-700 px-3 py-2 text-center text-xs font-medium text-slate-300 hover:bg-slate-800"
-        >
-          View Public Site
+      <div className="flex items-center justify-between gap-2 border-t border-white/10 p-5 text-sm md:flex-col md:items-stretch">
+        <Link href="/" className="text-white/70 hover:text-white">
+          View website
         </Link>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="rounded-lg bg-red-600/90 px-3 py-2 text-xs font-semibold text-white hover:bg-red-600"
-        >
-          Sign Out
+        <button type="button" onClick={handleLogout} className="text-left text-white/70 hover:text-white">
+          Sign out
         </button>
       </div>
     </aside>

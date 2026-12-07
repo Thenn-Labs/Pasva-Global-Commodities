@@ -18,9 +18,9 @@ export default async function AdminProductsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Products</h1>
-        <p className="text-sm text-slate-600">
-          Add, update, or delete products from your backend catalog.
+        <h1 className="text-3xl font-medium tracking-[-0.02em] text-forest">Products</h1>
+        <p className="text-sm text-moss">
+          Products shown on the website. Hidden products stay here but are not shown.
         </p>
       </div>
       <ProductManager

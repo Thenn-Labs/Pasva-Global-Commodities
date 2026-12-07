@@ -71,7 +71,7 @@ export function CategoryManager({ initialCategories }: { initialCategories: Cate
   }
 
   async function handleDelete(id: number) {
-    if (!confirm("Delete this category? Products in it will become uncategorized.")) return;
+    if (!confirm("Delete this product line? Its products will stay, without a product line.")) return;
 
     const res = await fetch(`/api/categories/${id}`, { method: "DELETE" });
     if (res.ok) {
@@ -84,26 +84,26 @@ export function CategoryManager({ initialCategories }: { initialCategories: Cate
     <div className="grid gap-6 lg:grid-cols-3">
       <form
         onSubmit={handleSubmit}
-        className="h-fit space-y-4 rounded-xl border border-slate-200 bg-white p-5"
+        className="h-fit space-y-4 rounded-lg border border-line bg-white p-5"
       >
-        <h2 className="text-base font-semibold text-slate-900">
-          {editingId ? "Update Category" : "Add Category"}
+        <h2 className="text-base font-semibold text-forest">
+          {editingId ? "Edit product line" : "Add product line"}
         </h2>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-700">Name *</label>
+          <label className="mb-1 block text-xs font-medium text-moss">Name *</label>
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Spices & Herbs"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-lg border border-line px-3 py-2 text-sm focus:border-forest focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-700">
+          <label className="mb-1 block text-xs font-medium text-moss">
             Slug (auto-generated if empty)
           </label>
           <input
@@ -111,26 +111,26 @@ export function CategoryManager({ initialCategories }: { initialCategories: Cate
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
             placeholder="spices-herbs"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-lg border border-line px-3 py-2 text-sm focus:border-forest focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-700">Description</label>
+          <label className="mb-1 block text-xs font-medium text-moss">Description</label>
           <textarea
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+            className="w-full rounded-lg border border-line px-3 py-2 text-sm focus:border-forest focus:outline-none"
           />
         </div>
 
-        <label className="flex items-center gap-2 text-sm text-slate-700">
+        <label className="flex items-center gap-2 text-sm text-moss">
           <input
             type="checkbox"
             checked={isActive}
             onChange={(e) => setIsActive(e.target.checked)}
-            className="rounded border-slate-300"
+            className="rounded border-line"
           />
           Active on website
         </label>
@@ -143,15 +143,15 @@ export function CategoryManager({ initialCategories }: { initialCategories: Cate
           <button
             type="submit"
             disabled={saving}
-            className="flex-1 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+            className="flex-1 rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-white hover:bg-forest-deep disabled:opacity-60"
           >
-            {saving ? "Saving..." : editingId ? "Update" : "Add Category"}
+            {saving ? "Saving..." : editingId ? "Save changes" : "Add product line"}
           </button>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-line px-3 py-2 text-sm text-moss hover:bg-husk"
             >
               Cancel
             </button>
@@ -159,9 +159,9 @@ export function CategoryManager({ initialCategories }: { initialCategories: Cate
         </div>
       </form>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white lg:col-span-2">
+      <div className="overflow-x-auto rounded-lg border border-line bg-white lg:col-span-2">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+          <thead className="bg-husk text-xs font-medium text-moss">
             <tr>
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Slug</th>
@@ -169,24 +169,24 @@ export function CategoryManager({ initialCategories }: { initialCategories: Cate
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-line">
             {categories.length === 0 ? (
               <tr>
-                <td colSpan={4} className="px-4 py-8 text-center text-slate-500">
-                  No categories yet.
+                <td colSpan={4} className="px-4 py-8 text-center text-moss">
+                  No product lines yet. Add one with the form.
                 </td>
               </tr>
             ) : (
               categories.map((cat) => (
                 <tr key={cat.id}>
-                  <td className="px-4 py-3 font-medium text-slate-900">{cat.name}</td>
-                  <td className="px-4 py-3 text-slate-500">{cat.slug}</td>
+                  <td className="px-4 py-3 font-medium text-forest">{cat.name}</td>
+                  <td className="px-4 py-3 text-moss">{cat.slug}</td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         cat.is_active
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-slate-100 text-slate-600"
+                          ? "bg-[#e6eedf] text-forest"
+                          : "bg-husk text-moss"
                       }`}
                     >
                       {cat.is_active ? "Active" : "Hidden"}
@@ -196,7 +196,7 @@ export function CategoryManager({ initialCategories }: { initialCategories: Cate
                     <button
                       type="button"
                       onClick={() => startEdit(cat)}
-                      className="text-xs font-medium text-emerald-700 hover:underline"
+                      className="text-xs font-medium text-saffron-deep hover:underline"
                     >
                       Edit
                     </button>
