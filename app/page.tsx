@@ -48,7 +48,11 @@ const steps = [
 export default async function HomePage() {
   const [dbLines, formProducts] = await Promise.all([getProductLines(), getFormProducts()]);
   const lines = dbLines.length > 0 ? dbLines : fallbackLines;
-  const stripItems = formProducts.length > 0 ? formProducts.map((p) => p.name) : fallbackItems;
+  const baseStripItems =
+    formProducts.length > 0 ? formProducts.map((p) => p.name) : fallbackItems;
+  const stripItems = baseStripItems.some((item) => item.toLowerCase() === "pulses")
+    ? baseStripItems
+    : [...baseStripItems, "Pulses"];
 
   const faqs = [
     {
