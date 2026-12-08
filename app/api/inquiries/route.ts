@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Honeypot: real visitors never fill this hidden field. Pretend success for bots.
-  if (text(body.website, 200)) {
+  if (text(body.hp_check, 200)) {
     return NextResponse.json({ submitted: true }, { status: 201 });
   }
 
