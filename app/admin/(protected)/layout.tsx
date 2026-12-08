@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import { isAdmin } from "@/lib/auth";
 import { AdminSidebar } from "@/components/AdminSidebar";
 
 export default async function ProtectedAdminLayout({
@@ -12,7 +13,7 @@ export default async function ProtectedAdminLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (!user || !(await isAdmin(supabase, user))) {
     redirect("/admin/login");
   }
 

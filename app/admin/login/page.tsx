@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
+import { isAdmin } from "@/lib/is-admin";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -20,13 +21,19 @@ export default function AdminLoginPage() {
 
     try {
       const supabase = createClient();
-      const { error: authError } = await supabase.auth.signInWithPassword({
+      const { data: signIn, error: authError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       });
 
       if (authError) {
         setError(authError.message);
+        return;
+      }
+
+      if (!(await isAdmin(supabase, signIn.user))) {
+        await supabase.auth.signOut();
+        setError("This account doesn't have admin access.");
         return;
       }
 
