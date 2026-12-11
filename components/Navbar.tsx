@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/site";
 import { CloseIcon, MenuIcon, PhoneIcon } from "@/components/Icons";
 
@@ -11,50 +11,34 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+// Desktop: a classic centred masthead. Links split either side of the logo,
+// with a thin saffron rule under the active or hovered link.
+function MastheadLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={`masthead-link relative inline-flex min-h-11 items-center whitespace-nowrap px-1 text-[15px] font-semibold tracking-[0.01em] transition-colors duration-200 ${
+        active ? "text-forest" : "text-forest/70 hover:text-forest"
+      }`}
+    >
+      {label}
+    </Link>
+  );
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const activeIndex = navLinks.findIndex((l) => isActive(pathname, l.href));
+  const half = Math.ceil(navLinks.length / 2);
+  const leftLinks = navLinks.slice(0, half);
+  const rightLinks = navLinks.slice(half);
 
-  const listRef = useRef<HTMLUListElement>(null);
-  const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
-  const [clip, setClip] = useState("inset(0 100% 0 0 round 999px)");
-  const [ready, setReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const target = hoverIndex ?? activeIndex;
-
-  // Clip the saffron copy of the link list down to the target link.
-  const measure = useCallback(() => {
-    const list = listRef.current;
-    const el = target >= 0 ? itemRefs.current[target] : null;
-    if (!list || !el) {
-      setClip("inset(0 100% 0 0 round 999px)");
-      return;
-    }
-    const right = list.offsetWidth - el.offsetLeft - el.offsetWidth;
-    setClip(`inset(0 ${right}px 0 ${el.offsetLeft}px round 999px)`);
-  }, [target]);
-
-  useLayoutEffect(() => {
-    measure();
-  }, [measure]);
-
-  useEffect(() => {
-    // Enable the slide only after the first placement, so nothing sweeps in on load.
-    const id = requestAnimationFrame(() => setReady(true));
-    const list = listRef.current;
-    const ro = list ? new ResizeObserver(() => measure()) : null;
-    if (list && ro) ro.observe(list);
-    return () => {
-      cancelAnimationFrame(id);
-      ro?.disconnect();
-    };
-  }, [measure]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -95,7 +79,8 @@ export function Navbar() {
         Skip to content
       </a>
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+      {/* Phones and tablets: floating bar with the full-screen menu. */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4 lg:hidden">
         <div
           className={`pointer-events-auto relative mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-2 rounded-full border bg-white/95 pl-3 pr-2 backdrop-blur-md transition-[box-shadow,border-color] duration-300 sm:h-[88px] sm:gap-4 sm:pl-6 sm:pr-3 ${
             scrolled ? "border-line shadow-[var(--shadow-float)]" : "border-white/70 shadow-sm"
@@ -109,55 +94,10 @@ export function Navbar() {
               height={371}
               priority
               unoptimized
-              className="h-10 w-auto min-[360px]:h-[52px] sm:h-16 lg:h-[68px]"
+              className="h-10 w-auto min-[360px]:h-[52px] sm:h-16"
             />
           </Link>
-
-          <nav aria-label="Main" className="relative hidden lg:block" onMouseLeave={() => setHoverIndex(null)}>
-            <ul ref={listRef} className="flex items-center text-[15px] font-medium">
-              {navLinks.map((link, i) => (
-                <li key={link.href}>
-                  <Link
-                    ref={(el) => {
-                      itemRefs.current[i] = el;
-                    }}
-                    href={link.href}
-                    aria-current={i === activeIndex ? "page" : undefined}
-                    onMouseEnter={() => setHoverIndex(i)}
-                    onFocus={() => setHoverIndex(i)}
-                    onBlur={() => setHoverIndex(null)}
-                    className="block whitespace-nowrap rounded-full px-3 py-2.5 text-forest/80 xl:px-4"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {/* Saffron copy of the list, clipped to the active or hovered link. */}
-            <ul
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center bg-saffron text-[15px] font-medium text-forest"
-              style={{
-                clipPath: clip,
-                transition: ready ? "clip-path 280ms var(--ease-in-out)" : "none",
-              }}
-            >
-              {navLinks.map((link) => (
-                <li key={link.href} className="block whitespace-nowrap rounded-full px-3 py-2.5 xl:px-4">
-                  {link.label}
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           <div className="flex items-center gap-2">
-            <a
-              href={site.phoneHref}
-              className="press hidden min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-forest hover:bg-mist xl:inline-flex"
-            >
-              <PhoneIcon className="h-4 w-4" />
-              {site.phoneDisplay}
-            </a>
             <Link
               href="/contact#quote"
               className="press inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-forest px-3 text-[15px] font-semibold text-white hover:bg-forest-deep min-[360px]:px-4 sm:px-5"
@@ -172,12 +112,50 @@ export function Navbar() {
               aria-controls="mobile-menu"
               aria-label="Open menu"
               onClick={() => setMenuOpen(true)}
-              className="press inline-flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-mist lg:hidden"
+              className="press inline-flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-mist"
             >
               <MenuIcon />
             </button>
           </div>
+        </div>
+      </header>
 
+      {/* Laptops and up: classic centred masthead. */}
+      <header data-scrolled={scrolled} className="masthead fixed inset-x-0 top-0 z-40 hidden lg:block">
+        <div className="masthead-bar border-b border-line bg-white/95 backdrop-blur-md">
+          <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-8 px-6">
+            <nav aria-label="Main" className="justify-self-start">
+              <ul className="flex items-center gap-7 xl:gap-9">
+                {leftLinks.map((link, i) => (
+                  <li key={link.href}>
+                    <MastheadLink href={link.href} label={link.label} active={i === activeIndex} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <Link href="/" aria-label={`${site.name}, home`} className="masthead-logo block rounded-md">
+              <Image src="/images/main.png" alt="" width={1044} height={371} priority unoptimized className="h-full w-auto" />
+            </Link>
+
+            <div className="flex items-center justify-between gap-6 justify-self-stretch">
+              <nav aria-label="More pages">
+                <ul className="flex items-center gap-7 xl:gap-9">
+                  {rightLinks.map((link, i) => (
+                    <li key={link.href}>
+                      <MastheadLink href={link.href} label={link.label} active={i + half === activeIndex} />
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <Link
+                href="/contact#quote"
+                className="press inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-forest px-5 text-[15px] font-semibold text-white hover:bg-saffron hover:text-forest"
+              >
+                Request a quote
+              </Link>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -190,9 +168,9 @@ export function Navbar() {
           aria-label="Menu"
           className="menu-sheet-card absolute inset-3 flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[var(--shadow-float)]"
         >
-          <div className="flex items-center justify-between px-6 pt-5">
+          <div className="flex shrink-0 items-center justify-between px-6 pt-5">
             <Link href="/" aria-label={`${site.name}, home`} className="rounded-md" onClick={() => setMenuOpen(false)}>
-              <Image src="/images/main.png" alt="" width={1044} height={371} unoptimized className="h-12 w-auto" />
+              <Image src="/images/main.png" alt="" width={1044} height={371} unoptimized className="h-[clamp(2.5rem,6svh,3rem)] w-auto" />
             </Link>
             <button
               ref={closeButtonRef}
@@ -208,15 +186,15 @@ export function Navbar() {
             </button>
           </div>
 
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 pb-6 pt-8">
-            <ul className="space-y-1">
+          <nav aria-label="Mobile" className="flex min-h-0 flex-1 flex-col justify-center px-6 py-[2svh]">
+            <ul>
               {navLinks.map((link, i) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     aria-current={i === activeIndex ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`block py-1.5 font-display text-[clamp(2rem,9vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em] ${
+                    className={`block py-[0.6svh] font-display text-[clamp(1.5rem,min(9vw,5.4svh),2.75rem)] font-semibold leading-tight tracking-[-0.03em] ${
                       i === activeIndex ? "text-saffron-deep" : "text-forest hover:text-saffron-deep"
                     }`}
                   >
@@ -227,7 +205,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="space-y-3 border-t border-line px-6 pb-6 pt-5">
+          <div className="shrink-0 space-y-3 border-t border-line px-6 pb-5 pt-4">
             <a href={site.phoneHref} className="flex min-h-11 items-center gap-2.5 font-semibold text-forest tabular-nums">
               <PhoneIcon className="h-5 w-5 text-saffron-deep" />
               {site.phoneDisplay}
@@ -236,7 +214,7 @@ export function Navbar() {
               <Link
                 href="/contact#quote"
                 onClick={() => setMenuOpen(false)}
-                className="press col-span-2 inline-flex min-h-14 items-center justify-center rounded-full bg-forest text-[17px] font-semibold text-white hover:bg-forest-deep"
+                className="press inline-flex min-h-12 items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-white hover:bg-forest-deep"
               >
                 Request a quote
               </Link>
@@ -244,7 +222,7 @@ export function Navbar() {
                 href={site.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="press col-span-2 inline-flex min-h-12 items-center justify-center rounded-full border-2 border-forest/15 font-semibold text-forest hover:border-forest"
+                className="press inline-flex min-h-12 items-center justify-center rounded-full border-2 border-forest/15 text-[16px] font-semibold text-forest hover:border-forest"
               >
                 WhatsApp us
               </a>

@@ -320,3 +320,46 @@ textarea {
     transform: none;
   }
 }
+
+/* ---------- Desktop masthead ---------- */
+.masthead-bar {
+  transition: box-shadow 300ms ease;
+}
+.masthead[data-scrolled="true"] .masthead-bar {
+  box-shadow: 0 10px 30px -18px rgb(36 48 32 / 0.35);
+}
+.masthead-logo {
+  height: 4.75rem;
+  margin-block: 0.6rem;
+  transition:
+    height 300ms var(--ease-out),
+    margin 300ms var(--ease-out);
+}
+.masthead[data-scrolled="true"] .masthead-logo {
+  height: 3.5rem;
+  margin-block: 0.45rem;
+}
+/* Thin saffron rule that grows from the centre under the active or hovered link. */
+.masthead-link::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: 0.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-saffron);
+  transform: scaleX(0);
+  transition: transform 260ms var(--ease-out);
+}
+.masthead-link:hover::after,
+.masthead-link:focus-visible::after,
+.masthead-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead-logo,
+  .masthead-link::after {
+    transition: none;
+  }
+}
