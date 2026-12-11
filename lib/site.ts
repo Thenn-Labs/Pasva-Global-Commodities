@@ -20,6 +20,7 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
   { href: "/about", label: "About us" },
+  { href: "/certifications", label: "Licences" },
   { href: "/contact", label: "Contact us" },
 ];
 

@@ -190,3 +190,75 @@ TO authenticated
 USING (bucket_id = 'product-images' AND public.is_admin());
 
 GRANT SELECT ON public.categories, public.products TO anon, authenticated;
+
+-- 10. CERTIFICATIONS (licences and registrations page)
+CREATE TABLE IF NOT EXISTS public.certifications (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL,                        -- e.g. FSSAI, APEDA, IEC
+    image_url TEXT,                            -- uploaded certificate image
+    website_url TEXT,                          -- government / verification site
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE OR REPLACE FUNCTION public.set_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_certifications_updated_at ON public.certifications;
+CREATE TRIGGER trg_certifications_updated_at
+BEFORE UPDATE ON public.certifications
+FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
+ALTER TABLE public.certifications ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.certifications TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.certifications TO authenticated;
+
+DROP POLICY IF EXISTS "Public can read active certifications" ON public.certifications;
+CREATE POLICY "Public can read active certifications"
+ON public.certifications FOR SELECT
+TO anon, authenticated
+USING (is_active = TRUE OR public.is_admin());
+
+DROP POLICY IF EXISTS "Admins manage certifications" ON public.certifications;
+CREATE POLICY "Admins manage certifications"
+ON public.certifications FOR ALL
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('certificate-images', 'certificate-images', TRUE, 5242880, ARRAY['image/jpeg', 'image/png', 'image/webp'])
+ON CONFLICT (id) DO NOTHING;
+
+DROP POLICY IF EXISTS "Public can view certificate images" ON storage.objects;
+CREATE POLICY "Public can view certificate images"
+ON storage.objects FOR SELECT
+TO anon, authenticated
+USING (bucket_id = 'certificate-images');
+
+DROP POLICY IF EXISTS "Admins upload certificate images" ON storage.objects;
+CREATE POLICY "Admins upload certificate images"
+ON storage.objects FOR INSERT
+TO authenticated
+WITH CHECK (bucket_id = 'certificate-images' AND public.is_admin());
+
+DROP POLICY IF EXISTS "Admins update certificate images" ON storage.objects;
+CREATE POLICY "Admins update certificate images"
+ON storage.objects FOR UPDATE
+TO authenticated
+USING (bucket_id = 'certificate-images' AND public.is_admin());
+
+DROP POLICY IF EXISTS "Admins delete certificate images" ON storage.objects;
+CREATE POLICY "Admins delete certificate images"
+ON storage.objects FOR DELETE
+TO authenticated
+USING (bucket_id = 'certificate-images' AND public.is_admin());

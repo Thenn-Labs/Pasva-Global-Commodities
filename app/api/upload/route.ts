@@ -4,7 +4,11 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { requireAdmin } from "@/lib/auth";
 
-const IMAGE_BUCKET = "product-images";
+// Which bucket (and local fallback folder) an upload goes to. Products by default.
+const TARGETS = {
+  products: { bucket: "product-images", folder: "products" },
+  certificates: { bucket: "certificate-images", folder: "certificates" },
+} as const;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const ALLOWED_MIME_TYPES: Record<string, string> = {
@@ -19,6 +23,8 @@ export async function POST(request: NextRequest) {
 
   const formData = await request.formData();
   const file = formData.get("file");
+  const target = formData.get("target") === "certificates" ? TARGETS.certificates : TARGETS.products;
+  const IMAGE_BUCKET = target.bucket;
 
   if (!(file instanceof File) || file.size === 0) {
     return NextResponse.json({ error: "No image file provided." }, { status: 400 });
@@ -56,13 +62,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ url: data.publicUrl, storage: "supabase" });
   }
 
-  // Fall back to local public/images/products when Supabase Storage bucket is not set up.
+  // Fall back to local public/images/<folder> when Supabase Storage bucket is not set up.
   try {
-    const uploadDir = path.join(process.cwd(), "public", "images", "products");
+    const uploadDir = path.join(process.cwd(), "public", "images", target.folder);
     await mkdir(uploadDir, { recursive: true });
     await writeFile(path.join(uploadDir, filename), buffer);
     return NextResponse.json({
-      url: `/images/products/${filename}`,
+      url: `/images/${target.folder}/${filename}`,
       storage: "local",
     });
   } catch {
