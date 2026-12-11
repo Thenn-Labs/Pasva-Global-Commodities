@@ -33,18 +33,32 @@ export default async function ProductsPage({
       .order("name", { ascending: true }),
   ]);
 
-  const lines = (categories ?? []) as Category[];
+  const fallbackCategories: Category[] = [
+    { id: -1, name: "Makhana", slug: "makhana", description: "Fox nuts in premium and roasted grades.", is_active: true, created_at: "", updated_at: "" },
+    { id: -2, name: "Rice", slug: "rice", description: "Basmati and non-basmati rice for bulk supply.", is_active: true, created_at: "", updated_at: "" },
+    { id: -3, name: "Pulses", slug: "pulses", description: "Split and whole pulses, cleaned and graded.", is_active: true, created_at: "", updated_at: "" },
+  ];
+
+  const dbLines = (categories ?? []) as Category[];
+  const lines = dbLines.length > 0 ? dbLines : fallbackCategories;
   const all = (products ?? []) as Product[];
   const selected = lines.find((c) => c.slug === category) ?? null;
-  const shown = selected ? all.filter((p) => p.category_id === selected.id) : all;
-  const countFor = (id: number) => all.filter((p) => p.category_id === id).length;
+
+  const matchesLine = (p: Product, line: Category) => {
+    if (line.id > 0) return p.category_id === line.id;
+    const text = `${p.name} ${p.slug}`.toLowerCase();
+    return text.includes(line.slug) || (line.slug === "pulses" && text.includes("dal"));
+  };
+
+  const shown = selected ? all.filter((p) => matchesLine(p, selected)) : all;
+  const countFor = (line: Category) => all.filter((p) => matchesLine(p, line)).length;
 
   const filters = [{ label: "All products", href: "/products", active: !selected, count: all.length }].concat(
     lines.map((c) => ({
       label: c.name,
       href: `/products?category=${c.slug}`,
       active: selected?.id === c.id,
-      count: countFor(c.id),
+      count: countFor(c),
     }))
   );
 
