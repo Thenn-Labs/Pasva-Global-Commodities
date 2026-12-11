@@ -11,6 +11,7 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -82,15 +83,26 @@ export default function AdminLoginPage() {
               <label htmlFor="admin-password" className="mb-2 block text-sm font-medium text-forest">
                 Password
               </label>
-              <input
-                id="admin-password"
-                type="password"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-md border border-line px-3.5 py-2.5 text-[15px] focus:border-forest focus:outline-none"
-              />
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-md border border-line py-2.5 pl-3.5 pr-20 text-[15px] focus:border-forest focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-controls="admin-password"
+                  aria-pressed={showPassword}
+                  className="absolute inset-y-1 right-1 rounded px-3 text-sm font-medium text-saffron-deep hover:bg-husk"
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
             </div>
 
             {error && (
