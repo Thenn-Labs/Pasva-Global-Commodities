@@ -363,3 +363,79 @@ textarea {
     transition: none;
   }
 }
+
+/* ---------- Masthead hover: letters roll to saffron, one after another ---------- */
+.roll-letter {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.roll-face {
+  display: block;
+  transition: transform 420ms var(--ease-out);
+  transition-delay: calc(var(--i) * 22ms);
+}
+.roll-under {
+  position: absolute;
+  inset: 0;
+  transform: translateY(105%);
+  color: var(--color-saffron-deep);
+}
+.masthead-link:hover .roll-face,
+.masthead-link:focus-visible .roll-face {
+  transform: translateY(-105%);
+}
+.masthead-link:hover .roll-under,
+.masthead-link:focus-visible .roll-under {
+  transform: translateY(0);
+}
+
+/* Quote button: saffron sweeps in from the left and an arrow slides out. */
+.quote-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-saffron);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
+}
+.quote-sweep {
+  transition: color 260ms ease;
+}
+.quote-arrow {
+  transition:
+    width 320ms var(--ease-out),
+    margin 320ms var(--ease-out),
+    opacity 200ms ease;
+}
+.quote-sweep:hover,
+.quote-sweep:focus-visible {
+  color: var(--color-forest);
+}
+.quote-sweep:hover::before,
+.quote-sweep:focus-visible::before {
+  transform: scaleX(1);
+}
+.quote-sweep:hover .quote-arrow,
+.quote-sweep:focus-visible .quote-arrow {
+  width: 1rem;
+  margin-left: 0.5rem;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-face,
+  .quote-sweep::before,
+  .quote-arrow {
+    transition: none;
+  }
+  .masthead-link:hover .roll-face {
+    transform: none;
+  }
+  .masthead-link:hover .roll-face:not(.roll-under) {
+    color: var(--color-saffron-deep);
+  }
+}

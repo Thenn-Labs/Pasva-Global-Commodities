@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/site";
-import { CloseIcon, MenuIcon, PhoneIcon } from "@/components/Icons";
+import { ArrowRightIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/Icons";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -14,15 +14,24 @@ function isActive(pathname: string, href: string) {
 // Desktop: a classic centred masthead. Links split either side of the logo,
 // with a thin saffron rule under the active or hovered link.
 function MastheadLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+  // Each letter is drawn twice (forest above, saffron below); on hover the pair rolls up, one letter after another.
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`masthead-link relative inline-flex min-h-11 items-center whitespace-nowrap px-1 text-[15px] font-semibold tracking-[0.01em] transition-colors duration-200 ${
-        active ? "text-forest" : "text-forest/70 hover:text-forest"
+      aria-label={label}
+      className={`masthead-link relative inline-flex min-h-11 items-center whitespace-nowrap px-1 text-[15px] font-semibold tracking-[0.01em] ${
+        active ? "text-forest" : "text-forest/75"
       }`}
     >
-      {label}
+      <span aria-hidden="true" className="roll inline-flex">
+        {Array.from(label).map((ch, i) => (
+          <span key={i} className="roll-letter" style={{ "--i": i } as React.CSSProperties}>
+            <span className="roll-face">{ch === " " ? "\u00a0" : ch}</span>
+            <span className="roll-face roll-under">{ch === " " ? "\u00a0" : ch}</span>
+          </span>
+        ))}
+      </span>
     </Link>
   );
 }
@@ -150,9 +159,10 @@ export function Navbar() {
               </nav>
               <Link
                 href="/contact#quote"
-                className="press inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-forest px-5 text-[15px] font-semibold text-white hover:bg-saffron hover:text-forest"
+                className="quote-sweep press relative isolate inline-flex min-h-11 shrink-0 items-center gap-0 overflow-hidden whitespace-nowrap rounded-full bg-forest px-5 text-[15px] font-semibold text-white"
               >
                 Request a quote
+                <ArrowRightIcon aria-hidden="true" className="quote-arrow h-4 w-0 opacity-0" />
               </Link>
             </div>
           </div>
