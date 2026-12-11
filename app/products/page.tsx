@@ -75,14 +75,14 @@ export default async function ProductsPage({
           crumbs={selected ? [{ href: "/products", label: "Products" }] : undefined}
         />
 
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-12 lg:py-20">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-6 py-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
           {/* Product line filter: sticky list on desktop, scrollable pills on mobile */}
-          <aside className="lg:col-span-3">
+          <aside className="min-w-0 lg:col-span-3">
             <nav aria-label="Product lines" className="lg:sticky lg:top-28">
               <h2 className="sr-only">Product lines</h2>
-              <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+              <ul className="filter-scroll -mx-6 flex snap-x gap-2 overflow-x-auto px-6 pb-1 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
                 {filters.map((f) => (
-                  <li key={f.href} className="shrink-0">
+                  <li key={f.href} className="shrink-0 snap-start scroll-ml-6">
                     <Link
                       href={f.href}
                       aria-current={f.active ? "page" : undefined}
@@ -99,7 +99,7 @@ export default async function ProductsPage({
             </nav>
           </aside>
 
-          <div className="lg:col-span-9">
+          <div className="min-w-0 lg:col-span-9">
             <p className="text-sm text-moss" aria-live="polite">
               Showing <span className="font-semibold tabular-nums text-forest">{shown.length}</span>{" "}
               {shown.length === 1 ? "product" : "products"}
@@ -124,7 +124,7 @@ export default async function ProductsPage({
                 </Link>
               </div>
             ) : (
-              <Reveal as="ul" className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <Reveal as="ul" className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                 {shown.map((p, i) => (
                   <li key={p.id} className="reveal-item" style={{ "--delay": `${Math.min(i, 8) * 45}ms` } as React.CSSProperties}>
                     <ProductCard

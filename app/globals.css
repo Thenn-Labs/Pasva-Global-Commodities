@@ -439,3 +439,11 @@ textarea {
     color: var(--color-saffron-deep);
   }
 }
+
+/* Products filter pills: scroll sideways on phones without a visible scrollbar. */
+.filter-scroll {
+  scrollbar-width: none;
+}
+.filter-scroll::-webkit-scrollbar {
+  display: none;
+}
