@@ -66,6 +66,7 @@ export async function POST(request: NextRequest) {
   });
 
   if (error) {
+    console.error("[inquiries] insert failed:", error.code, error.message);
     return NextResponse.json(
       { error: "The request could not be saved. Try again, or call us directly." },
       { status: 500 }

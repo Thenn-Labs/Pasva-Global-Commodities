@@ -89,22 +89,23 @@ export function Navbar() {
 
       <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
         <div
-          className={`pointer-events-auto relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full border bg-white/90 pl-5 pr-2 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
-            scrolled ? "border-line shadow-[var(--shadow-float)]" : "border-white/0 shadow-none"
+          className={`pointer-events-auto relative mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-2 rounded-full border bg-white/95 pl-3 pr-2 backdrop-blur-md transition-[box-shadow,border-color] duration-300 sm:h-[88px] sm:gap-4 sm:pl-6 sm:pr-3 ${
+            scrolled ? "border-line shadow-[var(--shadow-float)]" : "border-white/70 shadow-sm"
           }`}
         >
-          <Link href="/" aria-label={`${site.name}, home`} className="shrink-0 rounded-md">
+          <Link href="/" aria-label={`${site.name}, home`} className="shrink-0 rounded-md py-1">
             <Image
               src="/images/main.png"
               alt=""
-              width={696}
-              height={245}
+              width={1044}
+              height={371}
               priority
-              className="h-10 w-auto mix-blend-multiply"
+              unoptimized
+              className="h-10 w-auto min-[360px]:h-[52px] sm:h-16 lg:h-[68px]"
             />
           </Link>
 
-          <nav aria-label="Main" className="relative hidden md:block" onMouseLeave={() => setHoverIndex(null)}>
+          <nav aria-label="Main" className="relative hidden lg:block" onMouseLeave={() => setHoverIndex(null)}>
             <ul ref={listRef} className="flex items-center text-[15px] font-medium">
               {navLinks.map((link, i) => (
                 <li key={link.href}>
@@ -117,7 +118,7 @@ export function Navbar() {
                     onMouseEnter={() => setHoverIndex(i)}
                     onFocus={() => setHoverIndex(i)}
                     onBlur={() => setHoverIndex(null)}
-                    className="block rounded-full px-4 py-2.5 text-forest/80"
+                    className="block whitespace-nowrap rounded-full px-4 py-2.5 text-forest/80"
                   >
                     {link.label}
                   </Link>
@@ -134,7 +135,7 @@ export function Navbar() {
               }}
             >
               {navLinks.map((link) => (
-                <li key={link.href} className="block rounded-full px-4 py-2.5">
+                <li key={link.href} className="block whitespace-nowrap rounded-full px-4 py-2.5">
                   {link.label}
                 </li>
               ))}
@@ -144,16 +145,17 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href={site.phoneHref}
-              className="press hidden min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-forest hover:bg-mist lg:inline-flex"
+              className="press hidden min-h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-forest hover:bg-mist xl:inline-flex"
             >
               <PhoneIcon className="h-4 w-4" />
               {site.phoneDisplay}
             </a>
             <Link
               href="/contact#quote"
-              className="press inline-flex min-h-11 items-center rounded-full bg-forest px-5 text-[15px] font-semibold text-white hover:bg-forest-deep"
+              className="press inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-forest px-3 text-[15px] font-semibold text-white hover:bg-forest-deep min-[360px]:px-4 sm:px-5"
             >
-              Request a quote
+              <span className="sm:hidden">Get quote</span>
+              <span className="hidden sm:inline">Request a quote</span>
             </Link>
             <button
               ref={menuButtonRef}
@@ -162,7 +164,7 @@ export function Navbar() {
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((v) => !v)}
-              className="press inline-flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-mist md:hidden"
+              className="press inline-flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-mist lg:hidden"
             >
               {menuOpen ? <CloseIcon /> : <MenuIcon />}
             </button>
@@ -172,7 +174,7 @@ export function Navbar() {
           <div
             id="mobile-menu"
             data-open={menuOpen}
-            className="absolute right-0 top-[calc(100%+0.5rem)] w-[min(20rem,calc(100vw-1.5rem))] origin-top-right rounded-2xl border border-line bg-white p-2 shadow-[var(--shadow-float)] transition-[opacity,transform,visibility] duration-150 ease-out data-[open=false]:invisible data-[open=false]:-translate-y-1 data-[open=false]:scale-[0.96] data-[open=false]:opacity-0 data-[open=true]:duration-200 md:hidden"
+            className="absolute right-0 top-[calc(100%+0.5rem)] w-[min(20rem,calc(100vw-1.5rem))] origin-top-right rounded-2xl border border-line bg-white p-2 shadow-[var(--shadow-float)] transition-[opacity,transform,visibility] duration-150 ease-out data-[open=false]:invisible data-[open=false]:-translate-y-1 data-[open=false]:scale-[0.96] data-[open=false]:opacity-0 data-[open=true]:duration-200 lg:hidden"
             style={{ transitionTimingFunction: "var(--ease-out)" }}
           >
             <nav aria-label="Mobile">

@@ -14,11 +14,11 @@ const text = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Pasva Global Commodities | Pulses, spices, makhana and grains from Rajkot",
+    default: "Pasva Global Commodities | Makhana, pulses and rice from Rajkot",
     template: "%s | Pasva Global Commodities",
   },
   description:
-    "Pasva Global Commodities supplies pulses, spices, makhana and grains from Rajkot, Gujarat. Request a quote by form, phone or WhatsApp.",
+    "Pasva Global Commodities supplies makhana, pulses and rice from Rajkot, Gujarat. Request a quote by form, phone or WhatsApp.",
 };
 
 export const viewport: Viewport = {

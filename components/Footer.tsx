@@ -15,7 +15,7 @@ export function Footer() {
             className="h-20 w-auto"
           />
           <p className="mt-6 max-w-[34ch] text-on-forest">
-            Pulses, spices, makhana and grains, supplied from {site.city}.
+            Makhana, pulses and rice, supplied from {site.city}.
           </p>
         </div>
 

@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Pulses, spices, makhana and grains supplied by Pasva Global Commodities. Request a quote for any product.",
+  description: "Makhana, pulses and rice supplied by Pasva Global Commodities. Request a quote for any product.",
 };
 
 export default async function ProductsPage({

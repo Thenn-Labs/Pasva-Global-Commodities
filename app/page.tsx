@@ -75,7 +75,7 @@ export default async function HomePage() {
       q: "Which products do you supply?",
       a: (
         <>
-          Pulses, spices, makhana and grains. The{" "}
+          Makhana, pulses and rice. The{" "}
           <Link href="/products" className="font-medium text-forest underline underline-offset-4">
             products page
           </Link>{" "}
@@ -104,17 +104,17 @@ export default async function HomePage() {
               {/* The leaf writes the headline: each line is wiped in behind a moving leaf (CSS only). */}
               <h1 className="font-display text-[clamp(2.75rem,6.2vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
                 <span className="write-line" style={delay(200)}>
-                  <span className="write-ink">Pulses. Spices.</span>
+                  <span className="write-ink">Makhana,</span>
                 </span>
                 <span className="write-line" style={delay(1060)}>
-                  <span className="write-ink">Makhana. Grains.</span>
+                  <span className="write-ink">Pulses &amp;</span>
                 </span>
                 <span className="write-line" style={delay(1920)}>
-                  <span className="write-ink">From Rajkot.</span>
+                  <span className="write-ink">Rice.</span>
                 </span>
               </h1>
               <p className="settle mt-7 max-w-[44ch] text-lg leading-relaxed text-on-forest" style={delay(1500)}>
-                {site.name} supplies bulk buyers with pulses, spices, makhana and grains. Tell us what you need and
+                {site.name} supplies bulk buyers with makhana, pulses and rice. Tell us what you need and
                 we reply with price and availability.
               </p>
               <div className="settle mt-8 flex flex-wrap gap-3" style={delay(1650)}>
