@@ -13,14 +13,7 @@ export interface ProductCardData {
   lineName: string | null;
 }
 
-const inr = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 2,
-});
-
-// One card, two actions: the name (stretched over the card) opens the product,
-// the quote button goes straight to the form with the product selected.
+// Image and name only; the name link is stretched over the whole card to open the product.
 export function ProductCard({
   product,
   headingLevel = "h3",
@@ -33,7 +26,7 @@ export function ProductCard({
   const isSvg = product.image_url?.endsWith(".svg") ?? false;
 
   return (
-    <article className="group relative flex h-full flex-col rounded-2xl border border-line bg-white p-1.5 transition-[border-color,box-shadow] duration-300 hover:border-forest/20 hover:shadow-[var(--shadow-card)]">
+    <article className="group relative flex flex-col rounded-2xl border border-line bg-white p-1.5 transition-[border-color,box-shadow] duration-300 hover:border-forest/20 hover:shadow-[var(--shadow-card)]">
       {/* Image well: inner radius = outer 16px minus the 6px inset, so the corners stay concentric */}
       <div className="relative aspect-[5/4] overflow-hidden rounded-[10px] bg-mist">
         {product.image_url ? (
@@ -53,16 +46,10 @@ export function ProductCard({
             <span className="text-sm font-medium text-moss/80">Photo coming soon</span>
           </div>
         )}
-        {product.unit && (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[13px] font-semibold text-forest backdrop-blur-sm">
-            Sold per {product.unit}
-          </span>
-        )}
       </div>
 
-      <div className="flex flex-1 flex-col px-3.5 pb-3.5 pt-4">
-        {product.lineName && <p className="text-sm font-semibold text-saffron-deep">{product.lineName}</p>}
-        <Heading className="mt-1 line-clamp-2 font-display text-[1.3rem] font-semibold leading-snug tracking-[-0.015em] text-forest">
+      <div className="px-3.5 pb-4 pt-4">
+        <Heading className="line-clamp-2 text-center font-display text-[1.3rem] font-semibold leading-snug tracking-[-0.015em] text-forest">
           <Link
             href={href}
             className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-saffron-deep focus-visible:after:ring-offset-2"
@@ -70,30 +57,6 @@ export function ProductCard({
             {product.name}
           </Link>
         </Heading>
-        {product.description && (
-          <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-moss">{product.description}</p>
-        )}
-
-        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-          <div className="min-w-0">
-            <p className="text-[13px] text-moss">Price</p>
-            {product.price !== null ? (
-              <p className="font-semibold tabular-nums text-forest">
-                {inr.format(product.price)}
-                {product.unit && <span className="font-normal text-moss"> / {product.unit}</span>}
-              </p>
-            ) : (
-              <p className="font-semibold text-forest">On request</p>
-            )}
-          </div>
-          <Link
-            href={`/contact?product=${product.id}#quote`}
-            className="press relative z-10 inline-flex min-h-11 shrink-0 items-center rounded-full bg-forest px-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-saffron hover:text-forest"
-          >
-            Request a quote
-            <span className="sr-only"> for {product.name}</span>
-          </Link>
-        </div>
       </div>
     </article>
   );
