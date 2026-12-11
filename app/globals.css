@@ -290,3 +290,33 @@ textarea {
 .flag-strip:hover .marquee-track {
   animation-play-state: paused;
 }
+
+/* ---------- Mobile menu sheet ---------- */
+.menu-sheet[data-open="false"] {
+  visibility: hidden;
+  transition: visibility 0s linear 220ms;
+}
+.menu-sheet-scrim {
+  transition: opacity 220ms ease;
+}
+.menu-sheet[data-open="false"] .menu-sheet-scrim {
+  opacity: 0;
+}
+.menu-sheet-card {
+  transform-origin: top right;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 320ms var(--ease-out);
+}
+.menu-sheet[data-open="false"] .menu-sheet-card {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet-card {
+    transition: opacity 150ms ease;
+  }
+  .menu-sheet[data-open="false"] .menu-sheet-card {
+    transform: none;
+  }
+}

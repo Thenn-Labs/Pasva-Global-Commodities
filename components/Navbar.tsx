@@ -18,6 +18,7 @@ export function Navbar() {
   const listRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [clip, setClip] = useState("inset(0 100% 0 0 round 999px)");
@@ -68,6 +69,10 @@ export function Navbar() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    // Lock the page behind the menu and move focus into it.
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMenuOpen(false);
@@ -75,7 +80,10 @@ export function Navbar() {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   return (
@@ -162,50 +170,88 @@ export function Navbar() {
               type="button"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Open menu"
+              onClick={() => setMenuOpen(true)}
               className="press inline-flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-mist lg:hidden"
             >
-              {menuOpen ? <CloseIcon /> : <MenuIcon />}
+              <MenuIcon />
             </button>
           </div>
 
-          {/* Mobile menu: grows from its trigger in the top-right corner. */}
-          <div
-            id="mobile-menu"
-            data-open={menuOpen}
-            className="absolute right-0 top-[calc(100%+0.5rem)] w-[min(20rem,calc(100vw-1.5rem))] origin-top-right rounded-2xl border border-line bg-white p-2 shadow-[var(--shadow-float)] transition-[opacity,transform,visibility] duration-150 ease-out data-[open=false]:invisible data-[open=false]:-translate-y-1 data-[open=false]:scale-[0.96] data-[open=false]:opacity-0 data-[open=true]:duration-200 lg:hidden"
-            style={{ transitionTimingFunction: "var(--ease-out)" }}
-          >
-            <nav aria-label="Mobile">
-              <ul>
-                {navLinks.map((link, i) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={i === activeIndex ? "page" : undefined}
-                      tabIndex={menuOpen ? 0 : -1}
-                      className={`flex min-h-12 items-center rounded-xl px-4 text-[17px] font-medium ${
-                        i === activeIndex ? "bg-saffron text-forest" : "text-forest hover:bg-mist"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={site.phoneHref}
-                tabIndex={menuOpen ? 0 : -1}
-                className="mt-2 flex min-h-12 items-center gap-2 rounded-xl border-t border-line px-4 pt-2 text-[15px] text-moss"
-              >
-                <PhoneIcon className="h-4 w-4" />
-                {site.phoneDisplay}
-              </a>
-            </nav>
-          </div>
         </div>
       </header>
+
+      {/* Mobile menu: a full-screen card over a dimmed page. */}
+      <div id="mobile-menu" data-open={menuOpen} inert={!menuOpen} className="menu-sheet fixed inset-0 z-50 lg:hidden">
+        <div aria-hidden="true" onClick={() => setMenuOpen(false)} className="menu-sheet-scrim absolute inset-0 bg-forest-deep/45 backdrop-blur-sm" />
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="menu-sheet-card absolute inset-3 flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[var(--shadow-float)]"
+        >
+          <div className="flex items-center justify-between px-6 pt-5">
+            <Link href="/" aria-label={`${site.name}, home`} className="rounded-md" onClick={() => setMenuOpen(false)}>
+              <Image src="/images/main.png" alt="" width={1044} height={371} unoptimized className="h-12 w-auto" />
+            </Link>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              aria-label="Close menu"
+              onClick={() => {
+                setMenuOpen(false);
+                menuButtonRef.current?.focus();
+              }}
+              className="press inline-flex h-12 w-12 items-center justify-center rounded-full bg-saffron-wash text-forest hover:bg-saffron"
+            >
+              <CloseIcon />
+            </button>
+          </div>
+
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 pb-6 pt-8">
+            <ul className="space-y-1">
+              {navLinks.map((link, i) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={i === activeIndex ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`block py-1.5 font-display text-[clamp(2rem,9vw,2.75rem)] font-semibold leading-tight tracking-[-0.03em] ${
+                      i === activeIndex ? "text-saffron-deep" : "text-forest hover:text-saffron-deep"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="space-y-3 border-t border-line px-6 pb-6 pt-5">
+            <a href={site.phoneHref} className="flex min-h-11 items-center gap-2.5 font-semibold text-forest tabular-nums">
+              <PhoneIcon className="h-5 w-5 text-saffron-deep" />
+              {site.phoneDisplay}
+            </a>
+            <div className="grid grid-cols-2 gap-3">
+              <Link
+                href="/contact#quote"
+                onClick={() => setMenuOpen(false)}
+                className="press col-span-2 inline-flex min-h-14 items-center justify-center rounded-full bg-forest text-[17px] font-semibold text-white hover:bg-forest-deep"
+              >
+                Request a quote
+              </Link>
+              <a
+                href={site.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="press col-span-2 inline-flex min-h-12 items-center justify-center rounded-full border-2 border-forest/15 font-semibold text-forest hover:border-forest"
+              >
+                WhatsApp us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
