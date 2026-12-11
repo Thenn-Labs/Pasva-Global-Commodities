@@ -94,12 +94,12 @@ ORDER BY f.created_at DESC;
 -- 7. ADMINS
 -- Only users listed here can use the admin panel. Signing up or logging in
 -- does not make anyone an admin. Add one with supabase/add-admin.sql.
-CREATE TABLE IF NOT EXISTS public.admins (
+CREATE TABLE IF NOT EXISTS public.admin_users (
     user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
--- No policies on admins: it can't be read or changed through the public API.
+ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
+-- No policies on admin_users: it can't be read or changed through the public API.
 
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS BOOLEAN
@@ -108,7 +108,7 @@ STABLE
 SECURITY DEFINER
 SET search_path = ''
 AS $$
-    SELECT EXISTS (SELECT 1 FROM public.admins WHERE user_id = auth.uid());
+    SELECT EXISTS (SELECT 1 FROM public.admin_users WHERE user_id = auth.uid());
 $$;
 REVOKE EXECUTE ON FUNCTION public.is_admin() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated;
@@ -138,7 +138,7 @@ ON public.form_submissions FOR INSERT
 TO anon, authenticated
 WITH CHECK (TRUE);
 
--- Admins (listed in public.admins) have full access
+-- Admins (listed in public.admin_users) have full access
 DROP POLICY IF EXISTS "Admins manage categories" ON public.categories;
 CREATE POLICY "Admins manage categories"
 ON public.categories FOR ALL

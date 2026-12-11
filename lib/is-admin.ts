@@ -1,6 +1,6 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 
-// True only for accounts listed in public.admins. Logging in alone is not enough.
+// True only for accounts listed in public.admin_users. Logging in alone is not enough.
 // Kept free of server-only imports so middleware and the browser can use it too.
 export async function isAdmin(supabase: SupabaseClient, user: User | null) {
   if (!user) return false;

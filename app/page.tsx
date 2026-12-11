@@ -22,7 +22,7 @@ const typicalProducts: Record<string, string[]> = {
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
-const fallbackLines: ProductLine[] = ["Pulses", "Spices", "Makhana", "Grains"].map((name, i) => ({
+const fallbackLines: ProductLine[] = ["Pulses", "Spices", "Makhana"].map((name, i) => ({
   id: -i - 1,
   name,
   slug: name.toLowerCase(),
@@ -35,7 +35,6 @@ const tileStyles = [
   "md:col-span-7 md:row-span-2 bg-forest text-white on-forest",
   "md:col-span-5 bg-saffron text-forest",
   "md:col-span-5 bg-saffron-wash text-forest",
-  "md:col-span-6 bg-mist text-forest",
 ];
 
 const steps = [
@@ -173,7 +172,7 @@ export default async function HomePage() {
         <section className="mx-auto max-w-6xl px-6 py-24 lg:py-32">
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] md:col-span-7">
-              Four product lines, one supplier.
+              Three product lines, one supplier.
             </h2>
             <div className="md:col-span-5">
               <p className="max-w-[44ch] text-lg text-moss">
@@ -183,7 +182,7 @@ export default async function HomePage() {
           </div>
 
           <Reveal as="ul" className="mt-14 grid gap-4 md:grid-cols-12">
-            {lines.slice(0, 4).map((line, i) => {
+            {lines.slice(0, 3).map((line, i) => {
               const big = i === 0;
               const count = line.products.length;
               const names = count > 0 ? line.products.map((p) => p.name) : (typicalProducts[line.slug] ?? []);
@@ -249,13 +248,18 @@ export default async function HomePage() {
                 </li>
               );
             })}
-            <li className="reveal-item rounded-2xl border border-line md:col-span-6" style={delay(280)}>
-              <Link href="/contact#quote" className="group flex h-full min-h-[15rem] flex-col rounded-2xl p-7 sm:p-8">
-                <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em]">
-                  Looking for something not listed?
-                </h3>
-                <p className="mt-3 max-w-[38ch] text-moss">Ask us. If we can source it, we will quote it.</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-8 font-semibold text-saffron-deep">
+            <li className="reveal-item rounded-2xl border border-line md:col-span-12" style={delay(210)}>
+              <Link
+                href="/contact#quote"
+                className="group flex h-full flex-col justify-between gap-6 rounded-2xl p-7 sm:p-8 md:flex-row md:items-center"
+              >
+                <div>
+                  <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em]">
+                    Looking for something not listed?
+                  </h3>
+                  <p className="mt-2 max-w-[46ch] text-moss">Ask us. If we can source it, we will quote it.</p>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-2 font-semibold text-saffron-deep">
                   Ask about a product
                   <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>

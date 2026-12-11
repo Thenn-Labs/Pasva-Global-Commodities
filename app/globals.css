@@ -282,3 +282,11 @@ textarea {
   .write-ink { animation: none; }
   .write-line::after { display: none; }
 }
+
+/* Export page flag strip: soft fade at both edges, pause while hovered. */
+.flag-strip {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.flag-strip:hover .marquee-track {
+  animation-play-state: paused;
+}

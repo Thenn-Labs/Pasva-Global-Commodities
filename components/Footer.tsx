@@ -1,12 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import { mapsHref, navLinks, site } from "@/lib/site";
+import { footerProductRange, footerRiceVarieties, mapsHref, navLinks, site } from "@/lib/site";
+
+function ColumnHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-sm font-semibold text-white">
+      {children}
+      <span aria-hidden="true" className="mt-2.5 block h-0.5 w-8 rounded-full bg-saffron" />
+    </h2>
+  );
+}
+
+function LinkList({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-4 space-y-1">
+      {items.map((item) => (
+        <li key={item}>
+          <Link href="/products" className="inline-flex min-h-9 items-center text-on-forest hover:text-white">
+            {item}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function Footer() {
   return (
     <footer className="on-forest mt-auto bg-forest text-white">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 pb-12 pt-20 md:grid-cols-12">
-        <div className="md:col-span-5">
+      <div className="mx-auto grid max-w-6xl gap-x-8 gap-y-12 px-6 pb-12 pt-20 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="sm:col-span-2 lg:col-span-3">
           <Image
             src="/images/pasva-logo-light.png"
             alt={site.name}
@@ -19,8 +42,8 @@ export function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-2">
-          <h2 className="text-sm font-semibold text-white">Pages</h2>
+        <nav aria-label="Footer" className="lg:col-span-2">
+          <ColumnHeading>Pages</ColumnHeading>
           <ul className="mt-4 space-y-1">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -32,8 +55,18 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="md:col-span-5">
-          <h2 className="text-sm font-semibold text-white">Talk to us</h2>
+        <div className="lg:col-span-2">
+          <ColumnHeading>Product Range</ColumnHeading>
+          <LinkList items={footerProductRange} />
+        </div>
+
+        <div className="lg:col-span-2">
+          <ColumnHeading>Rice Varieties</ColumnHeading>
+          <LinkList items={footerRiceVarieties} />
+        </div>
+
+        <div className="lg:col-span-3">
+          <ColumnHeading>Talk to us</ColumnHeading>
           <ul className="mt-4 space-y-1">
             <li>
               <a href={site.phoneHref} className="inline-flex min-h-9 items-center text-on-forest tabular-nums hover:text-white">
@@ -74,9 +107,6 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. {site.tagline}.
           </p>
-          <Link href="/admin" className="inline-flex min-h-9 items-center hover:text-white">
-            Admin sign in
-          </Link>
         </div>
       </div>
     </footer>

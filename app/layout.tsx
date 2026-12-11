@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -34,6 +35,7 @@ export default function RootLayout({
     <html lang="en-IN" className={`${display.variable} ${text.variable}`}>
       <body className="flex min-h-screen flex-col font-sans text-[16px] leading-relaxed antialiased">
         {children}
+        <WhatsAppButton />
       </body>
     </html>
   );

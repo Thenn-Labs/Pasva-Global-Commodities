@@ -19,6 +19,7 @@ export const site = {
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Products" },
+  { href: "/export", label: "Export" },
   { href: "/about", label: "About us" },
   { href: "/certifications", label: "Licences" },
   { href: "/contact", label: "Contact us" },
@@ -64,3 +65,23 @@ export function formatPrice(price: number | null, unit: string | null) {
   }).format(price);
   return unit ? `${amount} per ${unit}` : amount;
 }
+
+// Footer lists. Edit here to change what the footer shows.
+export const footerProductRange = [
+  "Fox Nuts & Peanuts Exporter",
+  "Pulses Exporter",
+  "Rice Exporter",
+];
+
+export const footerRiceVarieties = [
+  "1121 Basmati Rice",
+  "1509 Basmati Rice",
+  "1401 Basmati Rice",
+  "1718 Basmati Rice",
+  "Pusa Basmati Rice",
+  "Sugandha Rice",
+  "Sharbati Rice",
+  "PR11 Rice",
+  "PR106 Rice",
+  "IR64 Rice",
+];
