@@ -23,11 +23,12 @@ type RawLine = Omit<ProductLine, "products"> & {
 // Active product lines with their active products, in admin order.
 export async function getProductLines(): Promise<ProductLine[]> {
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("categories")
     .select("id, name, slug, description, products(id, name, slug, image_url, is_active)")
     .eq("is_active", true)
     .order("id", { ascending: true });
+  if (error) console.error("[catalog] getProductLines failed:", error.message);
 
   return ((data ?? []) as RawLine[]).map((line) => ({
     ...line,
@@ -41,11 +42,12 @@ export async function getProductLines(): Promise<ProductLine[]> {
 // Products for the quote form's product select, grouped by line in the form.
 export async function getFormProducts(): Promise<FormProduct[]> {
   const supabase = await createClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("products")
     .select("id, name, categories(name)")
     .eq("is_active", true)
     .order("name", { ascending: true });
+  if (error) console.error("[catalog] getFormProducts failed:", error.message);
 
   type Row = { id: number; name: string; categories: { name: string } | { name: string }[] | null };
   return ((data ?? []) as Row[]).map((p) => {

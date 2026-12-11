@@ -52,3 +52,14 @@ export interface DashboardStats {
   total_inquiries: number;
   new_inquiries: number;
 }
+
+export interface Certification {
+  id: number;
+  name: string;
+  image_url: string | null;
+  website_url: string | null;
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}

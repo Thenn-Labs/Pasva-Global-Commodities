@@ -91,7 +91,29 @@ FROM public.form_submissions f
 LEFT JOIN public.products p ON f.product_id = p.id
 ORDER BY f.created_at DESC;
 
--- 7. ROW LEVEL SECURITY (RLS)
+-- 7. ADMINS
+-- Only users listed here can use the admin panel. Signing up or logging in
+-- does not make anyone an admin. Add one with supabase/add-admin.sql.
+CREATE TABLE IF NOT EXISTS public.admins (
+    user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
+-- No policies on admins: it can't be read or changed through the public API.
+
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+    SELECT EXISTS (SELECT 1 FROM public.admins WHERE user_id = auth.uid());
+$$;
+REVOKE EXECUTE ON FUNCTION public.is_admin() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated;
+
+-- 8. ROW LEVEL SECURITY (RLS)
 ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.form_submissions ENABLE ROW LEVEL SECURITY;
@@ -101,13 +123,13 @@ DROP POLICY IF EXISTS "Public can read active categories" ON public.categories;
 CREATE POLICY "Public can read active categories"
 ON public.categories FOR SELECT
 TO anon, authenticated
-USING (is_active = TRUE OR auth.role() = 'authenticated');
+USING (is_active = TRUE OR public.is_admin());
 
 DROP POLICY IF EXISTS "Public can read active products" ON public.products;
 CREATE POLICY "Public can read active products"
 ON public.products FOR SELECT
 TO anon, authenticated
-USING (is_active = TRUE OR auth.role() = 'authenticated');
+USING (is_active = TRUE OR public.is_admin());
 
 -- Public can submit website inquiry forms
 DROP POLICY IF EXISTS "Public can insert form submissions" ON public.form_submissions;
@@ -116,29 +138,29 @@ ON public.form_submissions FOR INSERT
 TO anon, authenticated
 WITH CHECK (TRUE);
 
--- Authenticated admin users have full access
+-- Admins (listed in public.admins) have full access
 DROP POLICY IF EXISTS "Admins manage categories" ON public.categories;
 CREATE POLICY "Admins manage categories"
 ON public.categories FOR ALL
 TO authenticated
-USING (TRUE)
-WITH CHECK (TRUE);
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
 
 DROP POLICY IF EXISTS "Admins manage products" ON public.products;
 CREATE POLICY "Admins manage products"
 ON public.products FOR ALL
 TO authenticated
-USING (TRUE)
-WITH CHECK (TRUE);
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
 
 DROP POLICY IF EXISTS "Admins manage form submissions" ON public.form_submissions;
 CREATE POLICY "Admins manage form submissions"
 ON public.form_submissions FOR ALL
 TO authenticated
-USING (TRUE)
-WITH CHECK (TRUE);
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
 
--- 8. PRODUCT IMAGE STORAGE (uploads from the admin product form)
+-- 9. PRODUCT IMAGE STORAGE (uploads from the admin product form)
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES ('product-images', 'product-images', TRUE, 5242880, ARRAY['image/jpeg', 'image/png', 'image/webp'])
 ON CONFLICT (id) DO NOTHING;
@@ -153,16 +175,90 @@ DROP POLICY IF EXISTS "Admins upload product images" ON storage.objects;
 CREATE POLICY "Admins upload product images"
 ON storage.objects FOR INSERT
 TO authenticated
-WITH CHECK (bucket_id = 'product-images');
+WITH CHECK (bucket_id = 'product-images' AND public.is_admin());
 
 DROP POLICY IF EXISTS "Admins update product images" ON storage.objects;
 CREATE POLICY "Admins update product images"
 ON storage.objects FOR UPDATE
 TO authenticated
-USING (bucket_id = 'product-images');
+USING (bucket_id = 'product-images' AND public.is_admin());
 
 DROP POLICY IF EXISTS "Admins delete product images" ON storage.objects;
 CREATE POLICY "Admins delete product images"
 ON storage.objects FOR DELETE
 TO authenticated
-USING (bucket_id = 'product-images');
+USING (bucket_id = 'product-images' AND public.is_admin());
+
+GRANT SELECT ON public.categories, public.products TO anon, authenticated;
+
+-- 10. CERTIFICATIONS (licences and registrations page)
+CREATE TABLE IF NOT EXISTS public.certifications (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name TEXT NOT NULL,                        -- e.g. FSSAI, APEDA, IEC
+    image_url TEXT,                            -- uploaded certificate image
+    website_url TEXT,                          -- government / verification site
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    sort_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE OR REPLACE FUNCTION public.set_updated_at()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_certifications_updated_at ON public.certifications;
+CREATE TRIGGER trg_certifications_updated_at
+BEFORE UPDATE ON public.certifications
+FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+
+ALTER TABLE public.certifications ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.certifications TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.certifications TO authenticated;
+
+DROP POLICY IF EXISTS "Public can read active certifications" ON public.certifications;
+CREATE POLICY "Public can read active certifications"
+ON public.certifications FOR SELECT
+TO anon, authenticated
+USING (is_active = TRUE OR public.is_admin());
+
+DROP POLICY IF EXISTS "Admins manage certifications" ON public.certifications;
+CREATE POLICY "Admins manage certifications"
+ON public.certifications FOR ALL
+TO authenticated
+USING (public.is_admin())
+WITH CHECK (public.is_admin());
+
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('certificate-images', 'certificate-images', TRUE, 5242880, ARRAY['image/jpeg', 'image/png', 'image/webp'])
+ON CONFLICT (id) DO NOTHING;
+
+DROP POLICY IF EXISTS "Public can view certificate images" ON storage.objects;
+CREATE POLICY "Public can view certificate images"
+ON storage.objects FOR SELECT
+TO anon, authenticated
+USING (bucket_id = 'certificate-images');
+
+DROP POLICY IF EXISTS "Admins upload certificate images" ON storage.objects;
+CREATE POLICY "Admins upload certificate images"
+ON storage.objects FOR INSERT
+TO authenticated
+WITH CHECK (bucket_id = 'certificate-images' AND public.is_admin());
+
+DROP POLICY IF EXISTS "Admins update certificate images" ON storage.objects;
+CREATE POLICY "Admins update certificate images"
+ON storage.objects FOR UPDATE
+TO authenticated
+USING (bucket_id = 'certificate-images' AND public.is_admin());
+
+DROP POLICY IF EXISTS "Admins delete certificate images" ON storage.objects;
+CREATE POLICY "Admins delete certificate images"
+ON storage.objects FOR DELETE
+TO authenticated
+USING (bucket_id = 'certificate-images' AND public.is_admin());

@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: "/admin/inquiries", label: "Inquiries" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/categories", label: "Product lines" },
+  { href: "/admin/certifications", label: "Licences" },
 ];
 
 export function AdminSidebar({ userEmail }: { userEmail: string }) {

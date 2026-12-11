@@ -82,7 +82,7 @@ export function InquiryForm({
           product_id: data.get("product_id") || null,
           subject: compact ? "Quote request from home page" : data.get("subject"),
           message: data.get("message"),
-          website: data.get("website"),
+          hp_check: data.get("hp_check"),
         }),
       });
       const body = await res.json().catch(() => ({}));
@@ -153,10 +153,12 @@ export function InquiryForm({
       }}
       className={compact ? "space-y-4" : "space-y-5"}
     >
-      {/* Honeypot: hidden from people, filled by bots. */}
+      {/* Honeypot: hidden from people, filled by bots. Its name and label must not
+          look like anything browser autofill knows (website, url, company…), or
+          mobile browsers fill it and real requests get dropped as spam. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${variant}-website`}>Website</label>
-        <input id={`${variant}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`${variant}-hp`}>Leave this empty</label>
+        <input id={`${variant}-hp`} name="hp_check" type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="" defaultValue="" />
       </div>
 
       <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>

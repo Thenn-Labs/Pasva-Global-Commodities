@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { isAdmin } from "@/lib/is-admin";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
@@ -37,14 +38,17 @@ export const updateSession = async (request: NextRequest) => {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
+  if (!pathname.startsWith("/admin")) return supabaseResponse;
 
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login" && !user) {
+  const admin = await isAdmin(supabase, user);
+
+  if (pathname !== "/admin/login" && !admin) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/admin/login";
     return NextResponse.redirect(loginUrl);
   }
 
-  if (pathname === "/admin/login" && user) {
+  if (pathname === "/admin/login" && admin) {
     const adminUrl = request.nextUrl.clone();
     adminUrl.pathname = "/admin";
     return NextResponse.redirect(adminUrl);

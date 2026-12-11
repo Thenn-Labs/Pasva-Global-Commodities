@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "Pasva Global Commodities is a trading company in Rajkot, Gujarat, supplying pulses, spices, makhana and grains.",
+  description: "Pasva Global Commodities is a trading company in Rajkot, Gujarat, supplying makhana, pulses and rice.",
 };
 
 const expectations = [
@@ -23,7 +23,7 @@ const expectations = [
   },
   {
     title: "Four lines, one supplier",
-    body: "Pulses, spices, makhana and grains from a single contact, so one conversation covers more of your order.",
+    body: "Makhana, pulses and rice from a single contact, so one conversation covers more of your order.",
   },
   {
     title: "Easy to reach",
@@ -40,7 +40,7 @@ export default async function AboutPage() {
       <main id="main" className="flex-1">
         <PageHeader
           title="About Pasva"
-          intro={`${site.name} is a trading company in ${site.city}, supplying pulses, spices, makhana and grains to bulk buyers.`}
+          intro={`${site.name} is a trading company in ${site.city}, supplying makhana, pulses and rice to bulk buyers.`}
         />
 
         <section className="mx-auto grid max-w-6xl gap-10 px-6 py-24 lg:grid-cols-12 lg:py-32">
