@@ -93,7 +93,7 @@ export default async function AboutPage() {
             <h2 className="font-display text-section font-semibold tracking-[-0.03em] text-forest">
               Who we are
             </h2>
-            <div className="mt-5 space-y-4 text-lg leading-relaxed text-moss">
+            <div className="mt-5 max-w-[62ch] space-y-4 text-base leading-[1.7] text-moss sm:text-lg sm:leading-relaxed">
               <p>
                 <strong className="font-semibold text-forest">{site.name}</strong> is a bulk commodity
                 trading firm based in <strong className="font-semibold text-forest">{site.city}</strong>,
@@ -133,12 +133,12 @@ export default async function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <div className="flex items-center justify-between gap-4 border-t border-line bg-white px-5 py-4">
-              <div>
+            <div className="flex items-center justify-between gap-3 border-t border-line bg-white px-5 py-4">
+              <div className="min-w-0">
                 <p className="text-sm font-semibold text-forest">5+ Years of Direct Sourcing</p>
                 <p className="text-xs text-moss">Makhana, Pulses &amp; Rice from Rajkot, Gujarat</p>
               </div>
-              <span className="rounded-full bg-saffron px-3 py-1 text-xs font-semibold text-forest">
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-saffron px-3 py-1 text-xs font-semibold text-forest">
                 Est. 5+ yrs
               </span>
             </div>
@@ -157,7 +157,7 @@ export default async function AboutPage() {
                   key={item.text}
                   className="flex flex-col justify-between rounded-2xl border border-line bg-white p-6"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs font-semibold tabular-nums text-saffron-deep">
                       0{i + 1}
                     </span>
@@ -184,7 +184,7 @@ export default async function AboutPage() {
             <h2 className="font-display text-section font-semibold tracking-[-0.03em] text-forest">
               Why Pasva
             </h2>
-            <div className="mt-5 space-y-4 text-lg leading-relaxed text-moss">
+            <div className="mt-5 max-w-[62ch] space-y-4 text-base leading-[1.7] text-moss sm:text-lg sm:leading-relaxed">
               <p>
                 Operating from <strong className="font-semibold text-forest">{site.city}</strong> puts
                 us at the heart of Gujarat’s agro-trading network with fast highway connectivity and
