@@ -21,9 +21,10 @@ const LOW = { x: -160, y: 1060 };
 type Point = { x: number; y: number };
 type Branch = { from: Point; end: [number, number]; bend: number; size: number; seed: number };
 
-const layers: { className: string; branches: Branch[] }[] = [
+const layers: { className: string; blur: number; branches: Branch[] }[] = [
   {
     className: "leaf-light-far",
+    blur: 14,
     branches: [
       { from: LEFT, end: [1380, 380], bend: -0.18, size: 120, seed: 11 },
       { from: LEFT, end: [860, 700], bend: 0.22, size: 110, seed: 12 },
@@ -34,6 +35,7 @@ const layers: { className: string; branches: Branch[] }[] = [
   },
   {
     className: "leaf-light-mid",
+    blur: 7,
     branches: [
       { from: LEFT, end: [1120, 170], bend: -0.12, size: 95, seed: 21 },
       { from: LEFT, end: [420, 780], bend: 0.16, size: 90, seed: 22 },
@@ -44,6 +46,7 @@ const layers: { className: string; branches: Branch[] }[] = [
   },
   {
     className: "leaf-light-near",
+    blur: 3,
     branches: [
       { from: LEFT, end: [760, 300], bend: -0.2, size: 78, seed: 31 },
       { from: LEFT, end: [560, 560], bend: 0.14, size: 72, seed: 32 },
@@ -99,7 +102,11 @@ function branchShapes(b: Branch) {
   return { twig, leaves: leaves.join("") };
 }
 
-function Canopy({ className = "" }: { className?: string }) {
+/*
+ * The blur is part of the drawing (an SVG filter), not a CSS filter on the moving
+ * layer: the phone blurs each layer once and then only has to slide the picture.
+ */
+function Canopy({ id, className = "" }: { id: string; className?: string }) {
   return (
     <div className={`leaf-light-shade absolute inset-0 ${className}`}>
       {layers.map((layer) => (
@@ -111,6 +118,10 @@ function Canopy({ className = "" }: { className?: string }) {
           // same size as desktops instead of one giant leaf behind the photo.
           className={`${layer.className} absolute left-0 top-0 aspect-[8/5] h-auto w-full min-w-[60rem]`}
         >
+          <filter id={`${id}-${layer.className}`} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+            <feGaussianBlur stdDeviation={layer.blur} />
+          </filter>
+          <g filter={`url(#${id}-${layer.className})`}>
           {layer.branches.map((b) => {
             const { twig, leaves } = branchShapes(b);
             return (
@@ -120,6 +131,7 @@ function Canopy({ className = "" }: { className?: string }) {
               </g>
             );
           })}
+          </g>
         </svg>
       ))}
     </div>
@@ -130,9 +142,9 @@ export function LeafLight() {
   return (
     <div aria-hidden="true" className="leaf-light pointer-events-none absolute inset-0 overflow-hidden">
       <div className="leaf-light-sun absolute inset-0" />
-      <Canopy />
+      <Canopy id="shade" />
       {/* Phones: a second, mirrored canopy lower down, so shade covers the whole tall hero. */}
-      <Canopy className="leaf-light-echo" />
+      <Canopy id="echo" className="leaf-light-echo" />
     </div>
   );
 }
