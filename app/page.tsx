@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
 import { Faq } from "@/components/Faq";
+import { LeafLight } from "@/components/LeafLight";
 import { CtaBand } from "@/components/CtaBand";
 import { ArrowUpRightIcon, ChatIcon, LeafMark, PhoneIcon } from "@/components/Icons";
 import { getFormProducts, getProductLines, type ProductLine } from "@/lib/catalog";
@@ -95,6 +96,7 @@ export default async function HomePage() {
       <main id="main" className="flex-1">
         {/* Hero: the offer on the left, the product on the right */}
         <section className="on-forest relative overflow-hidden bg-forest text-white">
+          <LeafLight />
           <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-28 sm:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-40">
             <div className="lg:col-span-7">
               <span className="unfurl mb-7 hidden h-11 w-11 lg:block" style={delay(2700)}>

@@ -249,6 +249,93 @@ textarea {
   .hero-photo img { animation: none; }
 }
 
+/* ---------- Hero: sun through leaves (components/LeafLight.tsx) ----------
+   The patch of light and the shade share one shape, so leaf shadows only show
+   where the sun actually falls. Each branch layer sways on its own slow,
+   uneven breeze; nearer branches cast sharper shadows. */
+.leaf-light {
+  /* Brightest where the sun enters (top left), never fully dark: the whole field is lit. */
+  --sun: radial-gradient(ellipse 120% 130% at 14% 0%, #000 0%, rgb(0 0 0 / 0.8) 40%, rgb(0 0 0 / 0.5) 75%, rgb(0 0 0 / 0.35) 100%);
+  animation: fade 2400ms ease-out 400ms both;
+}
+.leaf-light-sun {
+  background: rgb(255 214 150 / 0.28);
+  mask-image: var(--sun);
+}
+.leaf-light-shade {
+  color: var(--color-forest);
+  mask-image: var(--sun);
+}
+.leaf-light-shade svg {
+  overflow: visible; /* twigs start outside the frame; don't clip them to a hard edge */
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.leaf-light-near {
+  filter: blur(3px);
+  animation: breeze-near 8s ease-in-out infinite;
+}
+.leaf-light-mid {
+  opacity: 0.9;
+  filter: blur(8px);
+  animation: breeze-mid 12s ease-in-out -5s infinite;
+}
+.leaf-light-far {
+  opacity: 0.75;
+  filter: blur(15px);
+  animation: breeze-far 16s ease-in-out -9s infinite;
+}
+/* Uneven stops so the breeze gusts and settles instead of ticking like a pendulum. */
+@keyframes breeze-near {
+  0%, 100% { transform: rotate(0deg) translate(0, 0); }
+  14% { transform: rotate(1.6deg) translate(6px, -4px); }
+  24% { transform: rotate(0.9deg) translate(3px, -2px); }
+  46% { transform: rotate(3deg) translate(10px, -6px); }
+  58% { transform: rotate(1.8deg) translate(6px, -3px); }
+  78% { transform: rotate(2.4deg) translate(8px, -5px); }
+}
+@keyframes breeze-mid {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(-1.8deg) translate(-5px, 3px); }
+  44% { transform: rotate(-0.8deg) translate(-2px, 1px); }
+  70% { transform: rotate(-2.4deg) translate(-7px, 5px); }
+  86% { transform: rotate(-1.2deg) translate(-3px, 2px); }
+}
+@keyframes breeze-far {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  35% { transform: rotate(1.3deg) scale(1.015); }
+  60% { transform: rotate(0.5deg) scale(1.005); }
+  82% { transform: rotate(1.6deg) scale(1.012); }
+}
+
+/* The mirrored canopy only exists for the tall, stacked hero on phones and tablets. */
+.leaf-light-echo {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .leaf-light {
+    --sun: radial-gradient(ellipse 150% 80% at 0% 0%, #000 0%, rgb(0 0 0 / 0.8) 40%, rgb(0 0 0 / 0.5) 75%, rgb(0 0 0 / 0.35) 100%);
+  }
+  .leaf-light-shade svg {
+    translate: -14rem -3rem;
+  }
+  .leaf-light-echo {
+    display: block;
+    top: 45%;
+    scale: -1 1;
+    /* Fade in from above so the two canopies meet without a seam. */
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf-light,
+  .leaf-light-near,
+  .leaf-light-mid,
+  .leaf-light-far {
+    animation: none;
+  }
+}
+
 /* ---------- Hero headline: the leaf writes each line ----------
    Pure CSS. The text wipes in left to right (clip-path) while the leaf, drawn as
    the line's ::after background, travels with the wipe edge (transform only). */
