@@ -90,7 +90,7 @@ export default async function AboutPage() {
         {/* Who we are (full width: narrative left, visual + experience highlight right) */}
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-forest">
+            <h2 className="font-display text-section font-semibold tracking-[-0.03em] text-forest">
               Who we are
             </h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-moss">
@@ -148,7 +148,7 @@ export default async function AboutPage() {
         {/* What we do (full-width 2x2 grid) */}
         <section className="border-y border-line bg-mist">
           <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-            <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-forest">
+            <h2 className="font-display text-section font-semibold tracking-[-0.03em] text-forest">
               What we do
             </h2>
             <ul className="mt-8 grid gap-5 md:grid-cols-2">
@@ -181,7 +181,7 @@ export default async function AboutPage() {
         {/* Why Pasva (full-width two balanced columns) */}
         <section className="mx-auto grid max-w-6xl items-start gap-10 px-6 py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-forest">
+            <h2 className="font-display text-section font-semibold tracking-[-0.03em] text-forest">
               Why Pasva
             </h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-moss">
@@ -225,7 +225,7 @@ export default async function AboutPage() {
         {lines.length > 0 && (
           <section className="border-t border-line bg-mist">
             <div className="mx-auto max-w-6xl px-6 py-20 lg:py-24">
-              <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+              <h2 className="font-display text-section font-semibold tracking-[-0.03em]">
                 What we trade
               </h2>
               <ul className="mt-10 divide-y divide-line border-y border-line">
@@ -255,7 +255,7 @@ export default async function AboutPage() {
 
         <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-4">
-            <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+            <h2 className="font-display text-section font-semibold tracking-[-0.03em]">
               Where we are
             </h2>
             <div className="mt-6 flex gap-3">

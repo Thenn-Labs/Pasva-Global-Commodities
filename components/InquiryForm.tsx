@@ -24,7 +24,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 const field =
-  "w-full rounded-xl border border-line aria-[invalid=true]:border-[#c0392b] bg-white px-4 py-3 text-[16px] text-forest placeholder:text-moss/70 transition-[border-color,box-shadow] duration-200 hover:border-forest/30 focus:border-forest focus:shadow-[0_0_0_3px_rgb(236_140_60/0.35)] focus:outline-none";
+  "w-full rounded-xl border border-line aria-[invalid=true]:border-[#c0392b] bg-white px-4 py-3 text-base text-forest placeholder:text-moss/70 transition-[border-color,box-shadow] duration-200 hover:border-forest/30 focus:border-forest focus:shadow-[0_0_0_3px_rgb(236_140_60/0.35)] focus:outline-none";
 const label = "mb-1.5 block text-sm font-semibold text-forest";
 
 export function InquiryForm({
@@ -261,7 +261,7 @@ export function InquiryForm({
       </div>
 
       {error && (
-        <p role="alert" className="rounded-xl bg-[#fbeceb] px-4 py-3 text-[15px] text-[#8f2a1f]">
+        <p role="alert" className="rounded-xl bg-[#fbeceb] px-4 py-3 text-base text-[#8f2a1f]">
           {error}
         </p>
       )}
@@ -270,7 +270,7 @@ export function InquiryForm({
         type="submit"
         disabled={sending || confirmed}
         aria-busy={sending}
-        className={`press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[16px] font-semibold transition-[background-color,color] duration-300 disabled:cursor-progress ${
+        className={`press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-base font-semibold transition-[background-color,color] duration-300 disabled:cursor-progress ${
           confirmed ? "bg-forest text-white" : "bg-saffron text-forest hover:bg-saffron-hover disabled:opacity-80"
         }`}
         style={{ transitionTimingFunction: "var(--ease-out)" }}

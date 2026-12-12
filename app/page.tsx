@@ -101,7 +101,7 @@ export default async function HomePage() {
                 <LeafMark className="h-11 w-11 text-saffron" />
               </span>
               {/* The leaf writes the headline: each line is wiped in behind a moving leaf (CSS only). */}
-              <h1 className="font-display text-[clamp(2.75rem,6.2vw,4.5rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
+              <h1 className="font-display text-display font-semibold leading-[0.98] tracking-[-0.035em]">
                 <span className="write-line" style={delay(200)}>
                   <span className="write-ink">Makhana,</span>
                 </span>
@@ -171,7 +171,7 @@ export default async function HomePage() {
         {/* Product lines: the real range is the proof */}
         <section className="mx-auto max-w-6xl px-6 py-24 lg:py-32">
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] md:col-span-7">
+            <h2 className="font-display text-section font-semibold tracking-[-0.03em] md:col-span-7">
               Three product lines, one supplier.
             </h2>
             <div className="md:col-span-5">
@@ -196,7 +196,7 @@ export default async function HomePage() {
                     <div className="flex items-start justify-between gap-4">
                       <h3
                         className={`font-display font-semibold leading-none tracking-[-0.035em] ${
-                          big ? "text-[clamp(3rem,6vw,5rem)]" : "text-[clamp(2.25rem,3.6vw,3rem)]"
+                          big ? "text-display" : "text-section"
                         }`}
                       >
                         {line.name}
@@ -230,7 +230,7 @@ export default async function HomePage() {
                       </ul>
                     )}
                     {names.length > 0 && !big && (
-                      <ul className="mt-auto flex flex-wrap gap-2 pt-8 text-[15px]">
+                      <ul className="mt-auto flex flex-wrap gap-2 pt-8 text-base">
                         {names.slice(0, limit).map((name) => (
                           <li key={name} className="rounded-full bg-white/60 px-3.5 py-1.5 font-medium text-forest">
                             {name}
@@ -254,7 +254,7 @@ export default async function HomePage() {
                 className="group flex h-full flex-col justify-between gap-6 rounded-2xl p-7 sm:p-8 md:flex-row md:items-center"
               >
                 <div>
-                  <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.025em]">
+                  <h3 className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em]">
                     Looking for something not listed?
                   </h3>
                   <p className="mt-2 max-w-[46ch] text-moss">Ask us. If we can source it, we will quote it.</p>
@@ -271,7 +271,7 @@ export default async function HomePage() {
         {/* How ordering works: a real sequence, so it is numbered */}
         <section className="border-t border-line bg-white">
           <div className="mx-auto max-w-6xl px-6 py-24 lg:py-32">
-            <h2 className="max-w-[20ch] font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+            <h2 className="max-w-[20ch] font-display text-section font-semibold tracking-[-0.03em]">
               How ordering works
             </h2>
             <Reveal as="div" className="relative mt-16">
@@ -297,7 +297,7 @@ export default async function HomePage() {
         <section className="bg-mist">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-12 lg:py-32">
             <div className="lg:col-span-5">
-              <h2 className="max-w-[14ch] font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em]">
+              <h2 className="max-w-[14ch] font-display text-section font-semibold tracking-[-0.03em]">
                 Questions buyers ask
               </h2>
               <p className="mt-5 max-w-[38ch] text-lg text-moss">

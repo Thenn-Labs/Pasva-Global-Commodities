@@ -29,7 +29,7 @@ export function ProductImage({
           className={`object-cover ${imageClassName}`}
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center font-display text-6xl font-semibold text-forest/20">
+        <div className="flex h-full w-full items-center justify-center font-display text-display font-semibold text-forest/20">
           {alt.charAt(0)}
         </div>
       )}

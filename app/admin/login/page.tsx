@@ -75,7 +75,7 @@ export default function AdminLoginPage() {
                 autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-md border border-line px-3.5 py-2.5 text-[15px] focus:border-forest focus:outline-none"
+                className="w-full rounded-md border border-line px-3.5 py-2.5 text-base focus:border-forest focus:outline-none"
               />
             </div>
 
@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-md border border-line py-2.5 pl-3.5 pr-20 text-[15px] focus:border-forest focus:outline-none"
+                  className="w-full rounded-md border border-line py-2.5 pl-3.5 pr-20 text-base focus:border-forest focus:outline-none"
                 />
                 <button
                   type="button"
@@ -114,7 +114,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-md bg-forest px-4 py-3 text-[15px] font-medium text-white transition-colors hover:bg-forest-deep disabled:opacity-60"
+              className="w-full rounded-md bg-forest px-4 py-3 text-base font-medium text-white transition-colors hover:bg-forest-deep disabled:opacity-60"
             >
               {loading ? "Signing in..." : "Sign in"}
             </button>

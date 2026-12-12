@@ -20,7 +20,7 @@ function MastheadLink({ href, label, active }: { href: string; label: string; ac
       href={href}
       aria-current={active ? "page" : undefined}
       aria-label={label}
-      className={`masthead-link relative inline-flex min-h-11 items-center whitespace-nowrap px-1 text-[15px] font-semibold tracking-[0.01em] ${
+      className={`masthead-link relative inline-flex min-h-11 items-center whitespace-nowrap px-1 text-base font-semibold tracking-[0.01em] ${
         active ? "text-forest" : "text-forest/75"
       }`}
     >
@@ -109,7 +109,7 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact#quote"
-              className="press inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-forest px-3 text-[15px] font-semibold text-white hover:bg-forest-deep min-[360px]:px-4 sm:px-5"
+              className="press inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-forest px-3 text-base font-semibold text-white hover:bg-forest-deep min-[360px]:px-4 sm:px-5"
             >
               <span className="sm:hidden">Get quote</span>
               <span className="hidden sm:inline">Request a quote</span>
@@ -159,7 +159,7 @@ export function Navbar() {
               </nav>
               <Link
                 href="/contact#quote"
-                className="quote-sweep press relative isolate inline-flex min-h-11 shrink-0 items-center gap-0 overflow-hidden whitespace-nowrap rounded-full bg-forest px-5 text-[15px] font-semibold text-white"
+                className="quote-sweep press relative isolate inline-flex min-h-11 shrink-0 items-center gap-0 overflow-hidden whitespace-nowrap rounded-full bg-forest px-5 text-base font-semibold text-white"
               >
                 Request a quote
                 <ArrowRightIcon aria-hidden="true" className="quote-arrow h-4 w-0 opacity-0" />
@@ -204,7 +204,7 @@ export function Navbar() {
                     href={link.href}
                     aria-current={i === activeIndex ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`block py-[0.6svh] font-display text-[clamp(1.5rem,min(9vw,5.4svh),2.75rem)] font-semibold leading-tight tracking-[-0.03em] ${
+                    className={`block py-[0.6svh] font-display text-3xl [@media(max-height:480px)]:text-2xl [@media(min-height:720px)]:text-section font-semibold leading-tight tracking-[-0.03em] ${
                       i === activeIndex ? "text-saffron-deep" : "text-forest hover:text-saffron-deep"
                     }`}
                   >
@@ -224,7 +224,7 @@ export function Navbar() {
               <Link
                 href="/contact#quote"
                 onClick={() => setMenuOpen(false)}
-                className="press inline-flex min-h-12 items-center justify-center rounded-full bg-forest text-[16px] font-semibold text-white hover:bg-forest-deep"
+                className="press inline-flex min-h-12 items-center justify-center rounded-full bg-forest text-base font-semibold text-white hover:bg-forest-deep"
               >
                 Request a quote
               </Link>
@@ -232,7 +232,7 @@ export function Navbar() {
                 href={site.whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="press inline-flex min-h-12 items-center justify-center rounded-full border-2 border-forest/15 text-[16px] font-semibold text-forest hover:border-forest"
+                className="press inline-flex min-h-12 items-center justify-center rounded-full border-2 border-forest/15 text-base font-semibold text-forest hover:border-forest"
               >
                 WhatsApp us
               </a>

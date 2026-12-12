@@ -202,7 +202,7 @@ export default function ExportPage() {
         <section className="pt-16 lg:pt-20">
           <div className="mx-auto mb-10 flex max-w-6xl flex-wrap items-end justify-between gap-4 px-6">
             <div>
-              <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-forest">
+              <h2 className="font-display text-section font-semibold tracking-[-0.03em] text-forest">
                 Destinations we serve
               </h2>
               <p className="mt-2 max-w-[54ch] text-moss">
@@ -247,7 +247,7 @@ export default function ExportPage() {
         {/* Simple export process & specs */}
         <section className="border-t border-line bg-mist">
           <div className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
-            <h2 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-forest">
+            <h2 className="font-display text-section font-semibold tracking-[-0.03em] text-forest">
               How export orders work
             </h2>
             <ul className="mt-8 grid gap-5 md:grid-cols-3">

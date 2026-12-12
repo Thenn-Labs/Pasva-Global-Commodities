@@ -19,6 +19,16 @@
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-text), ui-sans-serif, sans-serif;
 
+  /* Type scale: nine sizes, used everywhere. Use these utilities instead of
+     arbitrary text-[...] values.
+     text-xs 12 · text-sm 14 · text-base 16 · text-lg 18 · text-xl 20 · text-2xl 24 · text-3xl 30 (Tailwind defaults)
+     text-section: fluid 36 to 56, for section headings (h2)
+     text-display: fluid 44 to 76, for page headlines (h1) */
+  --text-section: clamp(2.25rem, 4.4vw, 3.5rem);
+  --text-section--line-height: 1.04;
+  --text-display: clamp(2.75rem, 6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 

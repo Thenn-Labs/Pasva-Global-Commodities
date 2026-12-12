@@ -68,9 +68,9 @@ export function formatPrice(price: number | null, unit: string | null) {
 
 // Footer lists. Edit here to change what the footer shows.
 export const footerProductRange = [
-  "Fox Nuts & Peanuts Exporter",
-  "Pulses Exporter",
-  "Rice Exporter",
+  "Fox Nuts & Peanuts",
+  "Pulses",
+  "Rice",
 ];
 
 export const footerRiceVarieties = [

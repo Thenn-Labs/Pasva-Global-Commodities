@@ -36,7 +36,7 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <h1 className="line-mask max-w-[18ch] font-display text-[clamp(2.75rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
+        <h1 className="line-mask max-w-[18ch] font-display text-display font-semibold tracking-[-0.03em]">
           <span>{title}</span>
         </h1>
         {intro && (

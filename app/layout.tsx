@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-IN" className={`${display.variable} ${text.variable}`}>
-      <body className="flex min-h-screen flex-col font-sans text-[16px] leading-relaxed antialiased">
+      <body className="flex min-h-screen flex-col font-sans text-base leading-relaxed antialiased">
         {children}
         <WhatsAppButton />
       </body>

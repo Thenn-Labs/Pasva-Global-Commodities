@@ -49,7 +49,7 @@ export function ProductCard({
       </div>
 
       <div className="px-2.5 pb-3.5 pt-3 sm:px-3.5 sm:pb-4 sm:pt-4">
-        <Heading className="line-clamp-2 text-center font-display text-[1.05rem] sm:text-[1.3rem] font-semibold leading-snug tracking-[-0.015em] text-forest">
+        <Heading className="line-clamp-2 text-center font-display text-base sm:text-xl font-semibold leading-snug tracking-[-0.015em] text-forest">
           <Link
             href={href}
             className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-saffron-deep focus-visible:after:ring-offset-2"

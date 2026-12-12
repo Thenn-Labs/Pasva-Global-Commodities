@@ -86,7 +86,7 @@ export default async function ProductsPage({
                     <Link
                       href={f.href}
                       aria-current={f.active ? "page" : undefined}
-                      className={`press flex min-h-11 items-center justify-between gap-4 rounded-full px-4 text-[15px] font-medium lg:rounded-xl ${
+                      className={`press flex min-h-11 items-center justify-between gap-4 rounded-full px-4 text-base font-medium lg:rounded-xl ${
                         f.active ? "bg-saffron text-forest" : "bg-mist text-forest hover:bg-line lg:bg-transparent lg:hover:bg-mist"
                       }`}
                     >
