@@ -39,7 +39,8 @@ function MastheadLink({ href, label, active }: { href: string; label: string; ac
 export function Navbar() {
   const pathname = usePathname();
   const activeIndex = navLinks.findIndex((l) => isActive(pathname, l.href));
-  const half = Math.ceil(navLinks.length / 2);
+  // The quote button sits on the right, so the left side carries one more link.
+  const half = Math.ceil(navLinks.length / 2) + 1;
   const leftLinks = navLinks.slice(0, half);
   const rightLinks = navLinks.slice(half);
 
@@ -132,9 +133,9 @@ export function Navbar() {
       {/* Laptops and up: classic centred masthead. */}
       <header data-scrolled={scrolled} className="masthead fixed inset-x-0 top-0 z-40 hidden lg:block">
         <div className="masthead-bar border-b border-line bg-white/95 backdrop-blur-md">
-          <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-8 px-6">
+          <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-6 xl:gap-8">
             <nav aria-label="Main" className="justify-self-start">
-              <ul className="flex items-center gap-7 xl:gap-9">
+              <ul className="flex items-center gap-6 xl:gap-8">
                 {leftLinks.map((link, i) => (
                   <li key={link.href}>
                     <MastheadLink href={link.href} label={link.label} active={i === activeIndex} />
@@ -149,7 +150,7 @@ export function Navbar() {
 
             <div className="flex items-center justify-between gap-6 justify-self-stretch">
               <nav aria-label="More pages">
-                <ul className="flex items-center gap-7 xl:gap-9">
+                <ul className="flex items-center gap-6 xl:gap-8">
                   {rightLinks.map((link, i) => (
                     <li key={link.href}>
                       <MastheadLink href={link.href} label={link.label} active={i + half === activeIndex} />
