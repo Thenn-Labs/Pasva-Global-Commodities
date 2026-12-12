@@ -36,7 +36,7 @@ export default async function ContactPage({
       title: "WhatsApp",
       value: site.phoneDisplay,
       href: site.whatsappHref,
-      action: "Open WhatsApp",
+      action: "Chat now",
       external: true,
     },
   ];
@@ -69,16 +69,20 @@ export default async function ContactPage({
                 key={m.title}
                 href={m.href}
                 {...(m.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="group flex items-center gap-5 rounded-2xl bg-mist p-6 transition-colors duration-200 hover:bg-saffron-wash"
+                className="group flex items-center gap-4 rounded-2xl bg-mist p-5 transition-colors duration-200 hover:bg-saffron-wash sm:gap-5 sm:p-6"
               >
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-forest text-white transition-colors duration-200 group-hover:bg-saffron group-hover:text-forest">
                   <m.icon className="h-5 w-5" />
                 </span>
-                <span className="flex-1">
+                <span className="min-w-0 flex-1">
                   <span className="block text-sm text-moss">{m.title}</span>
-                  <span className="block font-display text-xl font-semibold tabular-nums">{m.value}</span>
+                  <span className="block whitespace-nowrap font-display text-lg font-semibold tabular-nums sm:text-xl">
+                    {m.value}
+                  </span>
                 </span>
-                <span className="text-sm font-semibold text-saffron-deep">{m.action}</span>
+                <span className="shrink-0 whitespace-nowrap text-sm font-semibold text-saffron-deep">
+                  {m.action}
+                </span>
               </a>
             ))}
 
