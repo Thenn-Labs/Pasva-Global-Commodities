@@ -94,81 +94,84 @@ export default async function HomePage() {
       <Navbar />
 
       <main id="main" className="flex-1">
-        {/* Hero: the offer on the left, the product on the right */}
-        <section className="on-forest relative overflow-hidden bg-forest text-white">
-          <LeafLight />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-28 sm:pt-36 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-40">
-            <div className="lg:col-span-7">
-              <span className="unfurl mb-7 hidden h-11 w-11 lg:block" style={delay(2700)}>
-                <LeafMark className="h-11 w-11 text-saffron" />
-              </span>
-              {/* The leaf writes the headline: each line is wiped in behind a moving leaf (CSS only). */}
-              <h1 className="font-display text-display font-semibold leading-[0.98] tracking-[-0.035em]">
-                <span className="write-line" style={delay(200)}>
-                  <span className="write-ink">Makhana,</span>
+        {/* First fold: transparent white masthead + forest hero + saffron strip fill the full screen */}
+        <div className="flex min-h-[100svh] flex-col bg-forest">
+          {/* Hero: the offer on the left, the product on the right */}
+          <section className="on-forest relative flex flex-1 items-center overflow-hidden bg-forest text-white">
+            <LeafLight />
+            <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-6 pb-10 pt-28 sm:gap-10 sm:pb-12 sm:pt-32 lg:grid-cols-12 lg:gap-10 lg:pb-14 lg:pt-28">
+              <div className="min-w-0 lg:col-span-7">
+                <span className="unfurl mb-6 hidden h-11 w-11 lg:block" style={delay(2700)}>
+                  <LeafMark className="h-11 w-11 text-saffron" />
                 </span>
-                <span className="write-line" style={delay(1060)}>
-                  <span className="write-ink">Pulses &amp;</span>
-                </span>
-                <span className="write-line" style={delay(1920)}>
-                  <span className="write-ink">Rice.</span>
-                </span>
-              </h1>
-              <p className="settle mt-7 max-w-[44ch] text-lg leading-relaxed text-on-forest" style={delay(1500)}>
-                {site.name} supplies bulk buyers with makhana, pulses and rice. Tell us what you need and
-                we reply with price and availability.
-              </p>
-              <div className="settle mt-8 flex flex-wrap gap-3" style={delay(1650)}>
-                <Link
-                  href="/contact#quote"
-                  className="press inline-flex min-h-12 items-center rounded-full bg-saffron px-6 font-semibold text-forest hover:bg-saffron-hover"
-                >
-                  Request a quote
-                </Link>
-                <Link
-                  href="/products"
-                  className="press inline-flex min-h-12 items-center rounded-full border-2 border-white/30 px-6 font-semibold text-white hover:border-white"
-                >
-                  See products
-                </Link>
+                {/* The leaf writes the headline: each line is wiped in behind a moving leaf (CSS only). */}
+                <h1 className="font-display text-display font-semibold leading-[0.98] tracking-[-0.035em]">
+                  <span className="write-line" style={delay(200)}>
+                    <span className="write-ink">Makhana,</span>
+                  </span>
+                  <span className="write-line" style={delay(1060)}>
+                    <span className="write-ink">Pulses &amp;</span>
+                  </span>
+                  <span className="write-line" style={delay(1920)}>
+                    <span className="write-ink">Rice.</span>
+                  </span>
+                </h1>
+                <p className="settle mt-6 max-w-[44ch] text-lg leading-relaxed text-on-forest" style={delay(1500)}>
+                  {site.name} supplies bulk buyers with makhana, pulses and rice. Tell us what you need and
+                  we reply with price and availability.
+                </p>
+                <div className="settle mt-7 flex flex-wrap gap-3" style={delay(1650)}>
+                  <Link
+                    href="/contact#quote"
+                    className="press inline-flex min-h-12 items-center rounded-full bg-saffron px-6 font-semibold text-forest hover:bg-saffron-hover"
+                  >
+                    Request a quote
+                  </Link>
+                  <Link
+                    href="/products"
+                    className="press inline-flex min-h-12 items-center rounded-full border-2 border-white/30 px-6 font-semibold text-white hover:border-white"
+                  >
+                    See products
+                  </Link>
+                </div>
+                <div className="settle mt-5 flex flex-wrap gap-x-7 gap-y-1" style={delay(1750)}>
+                  <a href={site.phoneHref} className="inline-flex min-h-11 items-center gap-2.5 font-semibold text-white hover:text-saffron">
+                    <PhoneIcon className="h-5 w-5 text-saffron" />
+                    <span className="tabular-nums">{site.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={site.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2.5 font-semibold text-white hover:text-saffron"
+                  >
+                    <ChatIcon className="h-5 w-5 text-saffron" />
+                    WhatsApp us
+                  </a>
+                </div>
               </div>
-              <div className="settle mt-5 flex flex-wrap gap-x-7 gap-y-1" style={delay(1750)}>
-                <a href={site.phoneHref} className="inline-flex min-h-11 items-center gap-2.5 font-semibold text-white hover:text-saffron">
-                  <PhoneIcon className="h-5 w-5 text-saffron" />
-                  <span className="tabular-nums">{site.phoneDisplay}</span>
-                </a>
-                <a
-                  href={site.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2.5 font-semibold text-white hover:text-saffron"
-                >
-                  <ChatIcon className="h-5 w-5 text-saffron" />
-                  WhatsApp us
-                </a>
-              </div>
-            </div>
 
-            {/* Phones: photo first, then the words. Desktop: words left, photo right. */}
-            <div className="order-first lg:order-none lg:col-span-5">
-              {/* Round photo inside a thin saffron ring; the ring sits outside the clipped photo */}
-              <div className="mx-auto aspect-square w-full max-w-[19rem] rounded-full p-2.5 ring-1 ring-saffron/40 sm:max-w-[26rem] lg:max-w-[30rem] lg:p-3">
-                <div className="hero-photo relative h-full w-full overflow-hidden rounded-full bg-[#d9cbb4] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)]">
-                  <Image
-                    src="/images/hero-bowls.jpg"
-                    alt="Three bowls of rolled oats, makhana and sunflower seeds on a stone slab"
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 480px, (min-width: 640px) 416px, 352px"
-                    className="object-cover object-[50%_56%]"
-                  />
+              {/* Phones: photo first, then the words. Desktop: words left, photo right. */}
+              <div className="order-first min-w-0 lg:order-none lg:col-span-5">
+                {/* Round photo inside a thin saffron ring; the ring sits outside the clipped photo */}
+                <div className="mx-auto aspect-square w-full max-w-[18rem] rounded-full p-2.5 ring-1 ring-saffron/40 sm:max-w-[24rem] lg:max-w-[min(30rem,56svh)] lg:p-3">
+                  <div className="hero-photo relative h-full w-full overflow-hidden rounded-full bg-[#d9cbb4] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)]">
+                    <Image
+                      src="/images/hero-bowls.jpg"
+                      alt="Three bowls of rolled oats, makhana and sunflower seeds on a stone slab"
+                      fill
+                      priority
+                      sizes="(min-width: 1024px) 480px, (min-width: 640px) 384px, 288px"
+                      className="object-cover object-[50%_56%]"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <Marquee items={stripItems} />
+          <Marquee items={stripItems} />
+        </div>
 
         {/* Product lines: the real range is the proof */}
         <section className="mx-auto max-w-6xl px-6 py-24 lg:py-32">

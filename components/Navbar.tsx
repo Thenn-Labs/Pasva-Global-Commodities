@@ -11,17 +11,17 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-// Desktop: a classic centred masthead. Links split either side of the logo,
-// with a thin saffron rule under the active or hovered link.
+// Desktop: transparent white-text masthead over the dark forest hero,
+// settling into frosted forest glass on scroll.
 function MastheadLink({ href, label, active }: { href: string; label: string; active: boolean }) {
-  // Each letter is drawn twice (forest above, saffron below); on hover the pair rolls up, one letter after another.
+  // Each letter is drawn twice (white above, saffron below); on hover the pair rolls up, one letter after another.
   return (
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
       aria-label={label}
-      className={`masthead-link relative inline-flex min-h-11 items-center whitespace-nowrap px-1 text-base font-semibold tracking-[0.01em] ${
-        active ? "text-forest" : "text-forest/75"
+      className={`masthead-link relative inline-flex min-h-11 items-center whitespace-nowrap px-1 text-[15px] font-medium ${
+        active ? "text-white" : "text-white/80 hover:text-white"
       }`}
     >
       <span aria-hidden="true" className="roll inline-flex">
@@ -89,28 +89,30 @@ export function Navbar() {
         Skip to content
       </a>
 
-      {/* Phones and tablets: floating bar with the full-screen menu. */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4 lg:hidden">
+      {/* Phones and tablets: floating frosted forest glass bar with the full-screen menu. */}
+      <header className="on-forest pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4 lg:hidden">
         <div
-          className={`pointer-events-auto relative mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-2 rounded-full border bg-white/95 pl-3 pr-2 backdrop-blur-md transition-[box-shadow,border-color] duration-300 sm:h-[88px] sm:gap-4 sm:pl-6 sm:pr-3 ${
-            scrolled ? "border-line shadow-[var(--shadow-float)]" : "border-white/70 shadow-sm"
+          className={`pointer-events-auto relative mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-2 rounded-full border pl-4 pr-2 backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 sm:h-[80px] sm:gap-4 sm:pl-6 sm:pr-3 ${
+            scrolled
+              ? "border-white/15 bg-forest-deep/90 shadow-[var(--shadow-float)]"
+              : "border-white/15 bg-forest-deep/35"
           }`}
         >
           <Link href="/" aria-label={`${site.name}, home`} className="shrink-0 rounded-md py-1">
             <Image
-              src="/images/main.png"
+              src="/images/pasva-logo-light.png"
               alt=""
-              width={1044}
-              height={371}
+              width={1030}
+              height={440}
               priority
               unoptimized
-              className="h-10 w-auto min-[360px]:h-[52px] sm:h-16"
+              className="h-10 w-auto min-[360px]:h-12 sm:h-14"
             />
           </Link>
           <div className="flex items-center gap-2">
             <Link
               href="/contact#quote"
-              className="press inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-forest px-3 text-base font-semibold text-white hover:bg-forest-deep min-[360px]:px-4 sm:px-5"
+              className="press inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-3.5 text-sm font-semibold text-white hover:border-saffron hover:bg-saffron hover:text-forest min-[360px]:px-4 sm:px-5 sm:text-base"
             >
               <span className="sm:hidden">Get quote</span>
               <span className="hidden sm:inline">Request a quote</span>
@@ -122,7 +124,7 @@ export function Navbar() {
               aria-controls="mobile-menu"
               aria-label="Open menu"
               onClick={() => setMenuOpen(true)}
-              className="press inline-flex h-11 w-11 items-center justify-center rounded-full text-forest hover:bg-mist"
+              className="press inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/10"
             >
               <MenuIcon />
             </button>
@@ -130,12 +132,12 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Laptops and up: classic centred masthead. */}
-      <header data-scrolled={scrolled} className="masthead fixed inset-x-0 top-0 z-40 hidden lg:block">
-        <div className="masthead-bar border-b border-line bg-white/95 backdrop-blur-md">
+      {/* Laptops and up: transparent white-text centred masthead. */}
+      <header data-scrolled={scrolled} className="masthead on-forest fixed inset-x-0 top-0 z-40 hidden lg:block">
+        <div className="masthead-bar border-b">
           <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-6 xl:gap-8">
             <nav aria-label="Main" className="justify-self-start">
-              <ul className="flex items-center gap-6 xl:gap-8">
+              <ul className="flex items-center gap-5 xl:gap-7">
                 {leftLinks.map((link, i) => (
                   <li key={link.href}>
                     <MastheadLink href={link.href} label={link.label} active={i === activeIndex} />
@@ -144,13 +146,21 @@ export function Navbar() {
               </ul>
             </nav>
 
-            <Link href="/" aria-label={`${site.name}, home`} className="masthead-logo block rounded-md">
-              <Image src="/images/main.png" alt="" width={1044} height={371} priority unoptimized className="h-full w-auto" />
+            <Link href="/" aria-label={`${site.name}, home`} className="masthead-logo flex items-center rounded-md">
+              <Image
+                src="/images/pasva-logo-light.png"
+                alt=""
+                width={1030}
+                height={440}
+                priority
+                unoptimized
+                className="h-full w-auto"
+              />
             </Link>
 
-            <div className="flex items-center justify-between gap-6 justify-self-stretch">
+            <div className="flex items-center justify-end gap-5 justify-self-stretch xl:gap-7">
               <nav aria-label="More pages">
-                <ul className="flex items-center gap-6 xl:gap-8">
+                <ul className="flex items-center gap-5 xl:gap-7">
                   {rightLinks.map((link, i) => (
                     <li key={link.href}>
                       <MastheadLink href={link.href} label={link.label} active={i + half === activeIndex} />
@@ -160,10 +170,10 @@ export function Navbar() {
               </nav>
               <Link
                 href="/contact#quote"
-                className="quote-sweep press relative isolate inline-flex min-h-11 shrink-0 items-center gap-0 overflow-hidden whitespace-nowrap rounded-full bg-forest px-5 text-base font-semibold text-white"
+                className="quote-sweep press relative isolate inline-flex min-h-11 shrink-0 items-center overflow-hidden whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-5 text-[15px] font-semibold text-white backdrop-blur-sm hover:border-saffron"
               >
-                Request a quote
-                <ArrowRightIcon aria-hidden="true" className="quote-arrow h-4 w-0 opacity-0" />
+                <span className="quote-label">Request a quote</span>
+                <ArrowRightIcon aria-hidden="true" className="quote-arrow h-4 w-4" />
               </Link>
             </div>
           </div>

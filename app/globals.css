@@ -14,7 +14,12 @@
   --color-mist: #f4f5f0;
   --color-husk: #f4f5f0;
   --color-line: #e3e6dc;
+  --color-paper: #ffffff;
   --color-gold: #d7a24e;
+
+  --nav-scrim: linear-gradient(180deg, rgb(26 35 23 / 0.45) 0%, rgb(26 35 23 / 0.14) 55%, transparent 100%);
+  --nav-glass: rgb(26 35 23 / 0.88);
+  --nav-border: rgb(255 255 255 / 0.12);
 
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-text), ui-sans-serif, sans-serif;
@@ -40,18 +45,22 @@ html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scroll-padding-top: 7.5rem;
+  overflow-x: clip;
 }
 
 body {
-  background-color: #ffffff;
+  background-color: var(--color-paper);
   color: var(--color-forest);
   caret-color: var(--color-saffron-deep);
+  overflow-x: clip;
 }
 
 h1,
 h2,
 h3 {
   text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 p {
@@ -194,7 +203,8 @@ textarea {
 .marquee-track {
   animation: marquee 45s linear infinite;
 }
-[data-paused="true"] .marquee-track {
+[data-paused="true"] .marquee-track,
+.marquee-strip:hover .marquee-track {
   animation-play-state: paused;
 }
 
@@ -410,21 +420,40 @@ textarea {
 
 /* ---------- Desktop masthead ---------- */
 .masthead-bar {
-  transition: box-shadow 300ms ease;
+  position: relative;
+  background-color: transparent;
+  border-color: transparent;
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+.masthead-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2.75rem 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--nav-scrim);
+  transition: opacity 280ms ease;
 }
 .masthead[data-scrolled="true"] .masthead-bar {
-  box-shadow: 0 10px 30px -18px rgb(36 48 32 / 0.35);
+  background-color: var(--nav-glass);
+  border-color: var(--nav-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -16px rgb(10 15 9 / 0.55);
+}
+.masthead[data-scrolled="true"] .masthead-bar::before {
+  opacity: 0;
 }
 .masthead-logo {
-  height: 4.75rem;
-  margin-block: 0.6rem;
-  transition:
-    height 300ms var(--ease-out),
-    margin 300ms var(--ease-out);
+  height: 4rem;
+  margin-block: 0.65rem;
+  transform-origin: center;
+  transition: transform 300ms var(--ease-out);
 }
 .masthead[data-scrolled="true"] .masthead-logo {
-  height: 3.5rem;
-  margin-block: 0.45rem;
+  transform: scale(0.84);
 }
 /* Thin saffron rule that grows from the centre under the active or hovered link. */
 .masthead-link::after {
@@ -467,7 +496,7 @@ textarea {
   position: absolute;
   inset: 0;
   transform: translateY(105%);
-  color: var(--color-saffron-deep);
+  color: var(--color-saffron);
 }
 .masthead-link:hover .roll-face,
 .masthead-link:focus-visible .roll-face {
@@ -478,7 +507,7 @@ textarea {
   transform: translateY(0);
 }
 
-/* Quote button: saffron sweeps in from the left and an arrow slides out. */
+/* Quote button: saffron sweeps in from the left and an arrow glides in (GPU transform + opacity). */
 .quote-sweep::before {
   content: "";
   position: absolute;
@@ -490,12 +519,22 @@ textarea {
   transition: transform 420ms var(--ease-out);
 }
 .quote-sweep {
-  transition: color 260ms ease;
+  transition:
+    color 260ms ease,
+    border-color 260ms ease,
+    background-color 260ms ease;
+}
+.quote-label {
+  display: inline-block;
+  transform: translateX(0.6875rem);
+  transition: transform 320ms var(--ease-out);
 }
 .quote-arrow {
+  margin-left: 0.375rem;
+  opacity: 0;
+  transform: translateX(-0.375rem);
   transition:
-    width 320ms var(--ease-out),
-    margin 320ms var(--ease-out),
+    transform 320ms var(--ease-out),
     opacity 200ms ease;
 }
 .quote-sweep:hover,
@@ -506,16 +545,20 @@ textarea {
 .quote-sweep:focus-visible::before {
   transform: scaleX(1);
 }
+.quote-sweep:hover .quote-label,
+.quote-sweep:focus-visible .quote-label {
+  transform: translateX(0);
+}
 .quote-sweep:hover .quote-arrow,
 .quote-sweep:focus-visible .quote-arrow {
-  width: 1rem;
-  margin-left: 0.5rem;
   opacity: 1;
+  transform: translateX(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .roll-face,
   .quote-sweep::before,
+  .quote-label,
   .quote-arrow {
     transition: none;
   }
@@ -523,7 +566,7 @@ textarea {
     transform: none;
   }
   .masthead-link:hover .roll-face:not(.roll-under) {
-    color: var(--color-saffron-deep);
+    color: var(--color-saffron);
   }
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { whatsappLink } from "@/lib/site";
 
 const DEFAULT_MESSAGE =
@@ -8,7 +9,22 @@ const DEFAULT_MESSAGE =
 
 export function WhatsAppButton() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [pastFold, setPastFold] = useState(false);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setPastFold(window.scrollY > 140);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
   if (pathname.startsWith("/admin")) return null;
+
+  // On Home, "WhatsApp us" sits right inside the hero; reveal the floating button once
+  // scrolling past the fold so it never covers the bottom marquee strip.
+  const visible = !isHome || pastFold;
 
   return (
     <a
@@ -17,7 +33,11 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       title="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-150 hover:scale-105 hover:bg-[#1ebe5d] sm:bottom-6 sm:right-6"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-[opacity,transform,background-color] duration-200 hover:scale-105 hover:bg-[#1ebe5d] sm:bottom-6 sm:right-6 ${
+        visible ? "scale-100 opacity-100" : "pointer-events-none scale-90 opacity-0"
+      }`}
     >
       <svg
         viewBox="0 0 32 32"

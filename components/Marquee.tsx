@@ -42,7 +42,11 @@ export function Marquee({ items }: { items: string[] }) {
   );
 
   return (
-    <div ref={ref} data-paused={offscreen || hidden} className="relative overflow-hidden bg-saffron text-forest">
+    <div
+      ref={ref}
+      data-paused={offscreen || hidden}
+      className="marquee-strip relative shrink-0 overflow-hidden border-t border-forest/10 bg-saffron text-forest"
+    >
       <p className="sr-only">Products we supply: {items.join(", ")}.</p>
       <div aria-hidden="true" className="py-4 font-display text-xl font-semibold tracking-[-0.01em] sm:text-2xl">
         <div className="marquee-track flex w-max">
