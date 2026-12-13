@@ -100,10 +100,10 @@ export function Navbar() {
         >
           <Link href="/" aria-label={`${site.name}, home`} className="shrink-0 rounded-md py-1">
             <Image
-              src="/images/pasva-logo-light.png"
+              src="/images/main-light.png"
               alt=""
-              width={1030}
-              height={440}
+              width={1044}
+              height={371}
               priority
               unoptimized
               className="h-10 w-auto min-[360px]:h-12 sm:h-14"
@@ -148,10 +148,10 @@ export function Navbar() {
 
             <Link href="/" aria-label={`${site.name}, home`} className="masthead-logo flex items-center rounded-md">
               <Image
-                src="/images/pasva-logo-light.png"
+                src="/images/main-light.png"
                 alt=""
-                width={1030}
-                height={440}
+                width={1044}
+                height={371}
                 priority
                 unoptimized
                 className="h-full w-auto"
