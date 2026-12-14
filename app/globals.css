@@ -20,6 +20,20 @@
   --nav-scrim: linear-gradient(180deg, rgb(26 35 23 / 0.45) 0%, rgb(26 35 23 / 0.14) 55%, transparent 100%);
   --nav-glass: rgb(26 35 23 / 0.88);
   --nav-border: rgb(255 255 255 / 0.12);
+  --marquee-glass: linear-gradient(
+    90deg,
+    rgb(36 48 32 / 0.56) 0%,
+    rgb(236 140 60 / 0.36) 14%,
+    rgb(47 62 42 / 0.52) 28%,
+    rgb(236 140 60 / 0.34) 40%,
+    rgb(36 48 32 / 0.56) 50%,
+    rgb(236 140 60 / 0.36) 64%,
+    rgb(47 62 42 / 0.52) 78%,
+    rgb(236 140 60 / 0.34) 90%,
+    rgb(36 48 32 / 0.56) 100%
+  );
+  --marquee-border: rgb(236 140 60 / 0.28);
+  --marquee-sheen: inset 0 1px 0 rgb(255 255 255 / 0.16);
 
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-text), ui-sans-serif, sans-serif;
@@ -200,17 +214,37 @@ textarea {
     transform: translateX(-50%);
   }
 }
+.marquee-strip {
+  border-top: 1px solid var(--marquee-border);
+  box-shadow: var(--marquee-sheen);
+}
+.marquee-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+.marquee-glow {
+  background: var(--marquee-glass);
+  animation: marquee 24s linear infinite;
+  will-change: transform;
+}
 .marquee-track {
   animation: marquee 45s linear infinite;
 }
 [data-paused="true"] .marquee-track,
+[data-paused="true"] .marquee-glow,
 .marquee-strip:hover .marquee-track {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .line-mask > span,
-  .marquee-track {
+  .marquee-track,
+  .marquee-glow {
     animation: none;
   }
   .settle,

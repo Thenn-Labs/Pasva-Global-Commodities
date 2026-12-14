@@ -94,11 +94,11 @@ export default async function HomePage() {
       <Navbar />
 
       <main id="main" className="flex-1">
-        {/* First fold: transparent white masthead + forest hero + saffron strip fill the full screen */}
-        <div className="flex min-h-[100svh] flex-col bg-forest">
+        {/* First fold: transparent white masthead + forest hero + soft-blur saffron strip fill the full screen */}
+        <div className="on-forest relative flex min-h-[100svh] flex-col overflow-hidden bg-forest text-white">
+          <LeafLight />
           {/* Hero: the offer on the left, the product on the right */}
-          <section className="on-forest relative flex flex-1 items-center overflow-hidden bg-forest text-white">
-            <LeafLight />
+          <section className="relative z-10 flex flex-1 items-center">
             <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-6 pb-10 pt-28 sm:gap-10 sm:pb-12 sm:pt-32 lg:grid-cols-12 lg:gap-10 lg:pb-14 lg:pt-28">
               <div className="min-w-0 lg:col-span-7">
                 <span className="unfurl mb-6 hidden h-11 w-11 lg:block" style={delay(2700)}>

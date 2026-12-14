@@ -35,7 +35,7 @@ export function Marquee({ items }: { items: string[] }) {
       {repeatedItems.map((item, idx) => (
         <li key={`${idx}-${item}`} className="flex items-center gap-6 pr-6">
           <span className="whitespace-nowrap">{item}</span>
-          <LeafMark className="h-4 w-4 text-forest/45" />
+          <LeafMark className="h-4 w-4 text-saffron/75" />
         </li>
       ))}
     </ul>
@@ -45,10 +45,11 @@ export function Marquee({ items }: { items: string[] }) {
     <div
       ref={ref}
       data-paused={offscreen || hidden}
-      className="marquee-strip relative shrink-0 overflow-hidden border-t border-forest/10 bg-saffron text-forest"
+      className="marquee-strip relative z-10 shrink-0 overflow-hidden text-white"
     >
+      <div aria-hidden="true" className="marquee-glow pointer-events-none absolute inset-y-0 left-0 z-[1] w-[200%]" />
       <p className="sr-only">Products we supply: {items.join(", ")}.</p>
-      <div aria-hidden="true" className="py-4 font-display text-xl font-semibold tracking-[-0.01em] sm:text-2xl">
+      <div aria-hidden="true" className="relative z-10 py-4 font-display text-xl font-semibold tracking-[-0.01em] sm:text-2xl">
         <div className="marquee-track flex w-max">
           {row}
           {row}
